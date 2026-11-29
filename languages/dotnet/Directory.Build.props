@@ -9,12 +9,12 @@
     <Deterministic>true</Deterministic>
 
     <!-- NuGet package metadata (shared). Per-project PackageId/Description in each csproj. -->
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>PayVouch</Authors>
     <Company>PayVouch</Company>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/payvouch/payvouch</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/payvouch/payvouch</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/sancy1/payvouch</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/sancy1/payvouch</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>payments;idempotency;ledger;provider-agnostic;paystack;privy</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
