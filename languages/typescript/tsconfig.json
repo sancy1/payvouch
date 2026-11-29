@@ -1,0 +1,23 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/core"
+    },
+    {
+      "path": "packages/storage-postgres"
+    },
+    {
+      "path": "packages/testing"
+    },
+    {
+      "path": "packages/provider-paystack"
+    },
+    {
+      "path": "packages/webhooks"
+    },
+    {
+      "path": "packages/fastify"
+    }
+  ]
+}

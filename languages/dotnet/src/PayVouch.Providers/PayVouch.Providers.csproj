@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>PayVouch provider contracts: IProviderAdapter, profiles, retry/rate-limit policies.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Polly.Core" />
+    <PackageReference Include="Polly.RateLimiting" />
+    <PackageReference Include="System.Threading.RateLimiting" />
+    <PackageReference Include="YamlDotNet" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PayVouch.Core\PayVouch.Core.csproj" />
+  </ItemGroup>
+</Project>

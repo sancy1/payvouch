@@ -1,0 +1,59 @@
+provider: flutterwave
+profile_version: 1
+reviewed_by: null
+reviewed_on: null
+review_by: null
+safe_for_retry: false
+safe_for_failover: false
+facts:
+  initiate_idempotency:
+    value: unverified
+    status: unverified
+    evidence: []
+  concurrent_same_reference:
+    value: unverified
+    status: unverified
+    evidence: []
+  status_query:
+    value: unverified
+    status: unverified
+    evidence: []
+  not_found_conclusive:
+    value: unverified
+    status: unverified
+    evidence: []
+  status_consistency_delay:
+    value: unverified
+    status: unverified
+    evidence: []
+  webhook_signature:
+    value: 'v4: flutterwave-signature header = base64 HMAC-SHA256 of raw body keyed with dashboard secret hash. v3: verif-hash header = secret hash itself (plain compare). Adapter must detect which scheme arrived; the v4 docs Examples section shows the v3 check and is a documentation trap.'
+    status: documented
+    evidence:
+    - https://developer.flutterwave.com/v4/docs/webhooks (read 2026-11-28)
+    - https://developer.flutterwave.com/docs/webhooks (read 2026-11-28)
+  webhook_signed_timestamp:
+    value: unverified
+    status: unverified
+    evidence: []
+  webhook_redelivery:
+    value: 'Endpoint must return 200 within 60 s; if retries enabled: 3 retries at 30-minute intervals'
+    status: documented
+    evidence:
+    - https://developer.flutterwave.com/v4/docs/webhooks (read 2026-11-28)
+  transaction_reference_rules:
+    value: unverified
+    status: unverified
+    evidence: []
+  transfer_reference_rules:
+    value: unverified
+    status: unverified
+    evidence: []
+  refund:
+    value: unverified
+    status: unverified
+    evidence: []
+  rate_limits:
+    value: unverified
+    status: unverified
+    evidence: []

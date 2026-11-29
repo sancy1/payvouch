@@ -1,0 +1,12 @@
+id: C-011
+phase: 2
+title: Concurrent refunds never exceed captured
+features:
+- PV-16
+given:
+- 'captured: 1000'
+when:
+- request 10 refunds of 200 concurrently
+expect:
+  max_refunded_plus_pending: 1000
+from_reference_demo: false

@@ -1,0 +1,7 @@
+from,event,to,note
+NONE,settlement_pending,PENDING,provider or rail reports settlement started
+PENDING,settlement_cleared,CLEARED,cleared by the rail or provider
+CLEARED,settlement_settled,SETTLED,final and irrevocable per the provider profile
+SETTLED,settlement_reversed,REVERSED,post-settlement reversal or chargeback at rail level
+CLEARED,settlement_reversed,REVERSED,reversal before settlement finality
+PENDING,settlement_failed,NONE,settlement definitively failed; funds return to pending capture state

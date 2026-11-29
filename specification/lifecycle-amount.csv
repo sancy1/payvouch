@@ -1,0 +1,8 @@
+from,event,to,note
+NONE,capture_partial,PARTIAL,amount captured below intent amount
+NONE,capture_full,FULL,full intent amount captured
+PARTIAL,capture_full,FULL,remaining amount captured
+FULL,refund_partial,PARTIAL_REFUND,part of captured amount refunded
+PARTIAL,refund_full,FULL_REFUND,all captured amount refunded
+PARTIAL_REFUND,refund_full,FULL_REFUND,refund completed
+FULL,refund_full,FULL_REFUND,full refund

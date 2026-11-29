@@ -1,0 +1,14 @@
+id: C-008
+phase: 1
+title: Duplicate webhook has one effect
+features:
+- PV-22
+given:
+- 'operation: unknown'
+- 'query: succeeded'
+when:
+- deliver the same valid event 5 times
+expect:
+  state: SUCCEEDED
+  state_changes: 1
+from_reference_demo: false

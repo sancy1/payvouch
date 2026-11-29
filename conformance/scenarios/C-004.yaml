@@ -1,0 +1,15 @@
+id: C-004
+phase: 1
+title: Inconclusive not-found stays Unknown
+features:
+- PV-06
+given:
+- 'provider: lose_response'
+- 'query: not_found_inconclusive'
+when:
+- send request
+- run resolver
+expect:
+  final: UNKNOWN
+  provider_calls: 1
+from_reference_demo: true

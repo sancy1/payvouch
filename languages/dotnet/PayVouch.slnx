@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PayVouch.Core/PayVouch.Core.csproj" />
+    <Project Path="src/PayVouch.Storage.PostgreSql/PayVouch.Storage.PostgreSql.csproj" />
+    <Project Path="src/PayVouch.Testing/PayVouch.Testing.csproj" />
+    <Project Path="src/PayVouch.Providers/PayVouch.Providers.csproj" />
+    <Project Path="src/PayVouch.Providers.Paystack/PayVouch.Providers.Paystack.csproj" />
+    <Project Path="src/PayVouch.Providers.Privy/PayVouch.Providers.Privy.csproj" />
+    <Project Path="src/PayVouch.Webhooks/PayVouch.Webhooks.csproj" />
+    <Project Path="src/PayVouch.AspNetCore/PayVouch.AspNetCore.csproj" />
+    <Project Path="src/PayVouch.Conformance/PayVouch.Conformance.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PayVouch.Core.Tests/PayVouch.Core.Tests.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/SampleShop/SampleShop.csproj" />
+    <Project Path="samples/ThirdPartyAdapterExample/ThirdPartyAdapterExample.csproj" />
+  </Folder>
+</Solution>

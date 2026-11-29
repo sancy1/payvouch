@@ -1,0 +1,17 @@
+code,meaning,http,caller_may
+invalid_request,validation failed,400,fix and resend
+missing_idempotency_key,no key supplied,400,supply a key
+unauthenticated,identity not established,401,authenticate
+forbidden,not allowed for this tenant or role,403,stop
+not_found,no such record in this tenant,404,stop
+request_in_progress,same key is executing,409,wait then read status
+idempotency_mismatch,same key with different content,422,use the original content
+rate_limited,too many requests,429,wait
+rejected,provider confirmed rejection,200,read the reason
+hard_decline,non-retryable rejection (fraud, invalid account),200,do not retry on any provider
+soft_decline,retryable rejection (insufficient funds, issuer timeout),200,retry only per PV-12 policy and budget
+decline_unclassified,rejection without a clear class,200,treat as soft; never as success
+outcome_unknown,result not established,202,read status; never create a new payment for the same order
+quarantined,conflicting or unmapped evidence,202,wait for review
+unavailable,failed before anything was sent,503,resend with the same key
+internal,unexpected fault; may hide an unknown outcome,500,read status before anything else

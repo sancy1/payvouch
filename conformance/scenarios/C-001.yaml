@@ -1,0 +1,13 @@
+id: C-001
+phase: 1
+title: 100 concurrent identical requests make one provider call
+features:
+- PV-04
+given:
+- 'provider: accept'
+when:
+- send 100 identical requests concurrently, key k1
+expect:
+  operations: 1
+  provider_calls: 1
+from_reference_demo: true

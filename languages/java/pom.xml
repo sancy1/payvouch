@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <artifactId>payvouch-parent</artifactId>
+  <groupId>dev.payvouch</groupId>
+  <version>0.0.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <modules>
+    <module>payvouch-core</module>
+    <module>payvouch-storage-postgres</module>
+    <module>payvouch-testing</module>
+    <module>payvouch-provider-paystack</module>
+    <module>payvouch-webhooks</module>
+    <module>payvouch-spring-boot-starter</module>
+  </modules>
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <dependencyManagement>
+    <dependencies>
+      <dependency><groupId>org.junit</groupId><artifactId>junit-bom</artifactId><version>5.11.4</version><type>pom</type><scope>import</scope></dependency>
+    </dependencies>
+  </dependencyManagement>
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.14.0</version>
+          <configuration><compilerArgs><arg>-Xlint:all</arg><arg>-Werror</arg></compilerArgs></configuration></plugin>
+        <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version></plugin>
+        <plugin><artifactId>maven-javadoc-plugin</artifactId><version>3.11.2</version>
+          <configuration><doclint>none</doclint><failOnError>false</failOnError></configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

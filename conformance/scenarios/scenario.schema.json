@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "phase",
+    "title",
+    "features",
+    "given",
+    "when",
+    "expect",
+    "from_reference_demo"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^C-\\d{3}$",
+      "type": "string"
+    },
+    "phase": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "title": {
+      "type": "string"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "given": {
+      "type": "array"
+    },
+    "when": {
+      "type": "array"
+    },
+    "expect": {
+      "type": "object"
+    },
+    "from_reference_demo": {
+      "type": "boolean"
+    }
+  }
+}

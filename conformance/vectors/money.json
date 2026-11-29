@@ -1,0 +1,32 @@
+{
+  "status": "approved P0.4-S1",
+  "spec": "specification/money.md",
+  "representation": "signed int64 minor units + ISO 4217 code; JSON as string",
+  "valid": [
+    {"amountMinor": "0", "currency": "NGN", "note": "zero is representable; intents require positive"},
+    {"amountMinor": "1", "currency": "JPY", "note": "exponent 0"},
+    {"amountMinor": "100", "currency": "KWD", "note": "exponent 3"},
+    {"amountMinor": "9223372036854775807", "currency": "NGN", "note": "int64 max"},
+    {"amountMinor": "-9223372036854775808", "currency": "NGN", "note": "int64 min (ledger corrections)"},
+    {"amountMinor": "-500", "currency": "USD", "note": "negative allowed for ledger, not for intents"}
+  ],
+  "invalid": [
+    {"amountMinor": "100.50", "why": "float"},
+    {"amountMinor": 10000, "why": "JSON number, not string"},
+    {"amountMinor": "1e4", "why": "exponent notation"},
+    {"amountMinor": "+100", "why": "leading plus"},
+    {"amountMinor": " 100", "why": "leading whitespace"},
+    {"amountMinor": "9223372036854775808", "why": "int64 overflow"},
+    {"amountMinor": "abc", "why": "not a number"},
+    {"amountMinor": "10000", "currency": "ngn", "why": "lowercase currency"},
+    {"amountMinor": "10000", "currency": "XXX", "why": "unknown currency"},
+    {"amountMinor": "10000", "currency": "US", "why": "two-letter code"}
+  ],
+  "arithmetic": [
+    {"op": "add", "a": "9223372036854775807", "b": "1", "expect": "overflow error"},
+    {"op": "add", "a": "100", "b": "-100", "expect": "0"},
+    {"op": "mul", "a": "3037000500", "b": "3", "expect": "9111001500"},
+    {"op": "mul", "a": "9223372036854775807", "b": "2", "expect": "overflow error"},
+    {"op": "compare", "a": {"amountMinor": "100", "currency": "NGN"}, "b": {"amountMinor": "100", "currency": "USD"}, "expect": "error: different currencies"}
+  ]
+}

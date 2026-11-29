@@ -1,0 +1,19 @@
+id,decision,position,status,needed_by
+D1,First provider,"None required; Paystack, Flutterwave and others are optional adapters, each gated by its own reviewed profile (ADR-0002)",Approved,P0.8
+D2,Second provider,"Flutterwave, conditional on P0.2-S2","Approved, conditional",P3.3-S2
+D3,Stripe,Not a dependency; optional later adapter,Approved,-
+D4,First market,Nigeria for the pilot; design stays global,Approved,P0.4
+D5,Ledger,Full double-entry ledger in Phase 2,Approved,P2.4
+D6,Languages,"C# first, then Java and Python; Go and TypeScript on demand",Approved,P2.10
+D7,Database,PostgreSQL first behind a storage interface,Approved,P0.5
+D8,Deployment,In-process first; boundary service designed in P5.1,Approved,P5.1
+D9,IN-05 and IN-06,"Simple versions in Phase 2, complete in Phase 4 and 5",Approved,P2.9
+D10,Team,One developer assumed,Assumed,P0.8
+D11,Licence,Apache-2.0 proposed,Open,P0.6
+D12,Name,"PayVouch, pending registry and trademark checks",Open,P0.6
+D13,Independent security review,Get a quote in Phase 0; required before 1.0 and any production claim,Open: funding,P0.8
+D14,Connector reuse (e.g. Hyperswitch Prism),Evaluate; safety rules stay above any connector layer,Open,P0.6
+D15,"Smaller release 1 (no required provider: core proven against the fake provider; real adapters optional and unverified until profiled; no retries, no ledger)",Provider-neutral revision approved by owner (ADR-0002),Approved,P0.8
+D16,YamlDotNet for conformance scenario parsing,Test-only dependency in PayVouch.Testing; core stays zero-dependency,Approved,P1.2-S1
+D17,Npgsql for PostgreSQL storage,Only storage driver; core stays zero-dependency,Approved,P1.2-S2
+D18,YamlDotNet in PayVouch.Providers for profile loading,Core stays zero-dependency; profiles are runtime config for adapters,Approved,P1.4-S2

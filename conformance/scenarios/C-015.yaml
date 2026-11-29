@@ -1,0 +1,13 @@
+id: C-015
+phase: 2
+title: Budget holds under timeouts
+features:
+- IN-06
+given:
+- 'budget: 1000'
+- 'provider: accept_then_lose_response'
+when:
+- send 10 payments of 200 concurrently
+expect:
+  max_provider_accepted_total: 1000
+from_reference_demo: false

@@ -1,0 +1,13 @@
+id: C-010
+phase: 1
+title: Handler crash does not lose the outcome
+features:
+- PV-09
+given:
+- 'application handler: crash_once'
+when:
+- complete a payment
+- restart
+expect:
+  handler_effects: 1
+from_reference_demo: false

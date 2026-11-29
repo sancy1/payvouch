@@ -1,0 +1,22 @@
+name: java
+on:
+  push:
+    branches: [main]
+    paths: ['languages/java/**', 'specification/**', 'conformance/**', '.github/workflows/java.yml']
+  pull_request:
+    paths: ['languages/java/**', 'specification/**', 'conformance/**', '.github/workflows/java.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: languages/java
+    steps:
+      # Sprint P1.1-S1: pin every action to a full commit SHA and add dependency, secret, static and licence scans.
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21', cache: maven }
+      - run: make setup
+      - run: make test

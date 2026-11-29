@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <Description>Reference third-party provider adapter (fictional NovaPay). Demonstrates that a new gateway integrates WITHOUT modifying PayVouch Core. Not a real provider — do not use in production.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PayVouch.Core\PayVouch.Core.csproj" />
+  </ItemGroup>
+
+</Project>

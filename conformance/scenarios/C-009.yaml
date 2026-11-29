@@ -1,0 +1,14 @@
+id: C-009
+phase: 1
+title: Out-of-order webhooks cannot move state backwards
+features:
+- PV-22
+- PV-05
+given:
+- 'query: succeeded'
+when:
+- deliver success
+- deliver older pending event
+expect:
+  state: SUCCEEDED
+from_reference_demo: false

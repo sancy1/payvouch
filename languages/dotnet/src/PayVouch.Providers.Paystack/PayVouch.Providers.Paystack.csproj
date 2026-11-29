@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Paystack provider adapter: checkout, verify, webhooks, and terminal (POS) client.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/PayVouch.Core/PayVouch.Core.csproj" />
+  </ItemGroup>
+</Project>

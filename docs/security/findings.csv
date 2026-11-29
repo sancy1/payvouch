@@ -1,0 +1,4 @@
+id,phase,severity,title,status,owner,evidence,notes
+F-001,P1,low,Package not strong-name signed,accepted,Cascade,"dotnet pack 0.1.0-preview.1","Preview release; signing deferred to Phase 2 signed releases (PV-48)"
+F-002,P1,low,No independent security review,accepted,owner,"docs/delivery/evidence/P1.7-S1.md","Self-audit only; independent review required before production"
+F-003,P1,low,Real provider adapters not reviewed,accepted,Cascade,"conformance/provider-profiles/","Only fake provider tested; real adapters need reviewed profiles"

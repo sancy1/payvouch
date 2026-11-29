@@ -1,0 +1,29 @@
+{
+  "metadata": [
+    {
+      "src": [
+        { "src": "src/PayVouch.Core", "uid": "PayVouch.Core" },
+        { "src": "src/PayVouch.Providers", "uid": "PayVouch.Providers" },
+        { "src": "src/PayVouch.Providers.Paystack", "uid": "PayVouch.Providers.Paystack" },
+        { "src": "src/PayVouch.Providers.Privy", "uid": "PayVouch.Providers.Privy" },
+        { "src": "src/PayVouch.Storage.PostgreSql", "uid": "PayVouch.Storage.PostgreSql" },
+        { "src": "src/PayVouch.AspNetCore", "uid": "PayVouch.AspNetCore" },
+        { "src": "src/PayVouch.Webhooks", "uid": "PayVouch.Webhooks" },
+        { "src": "src/PayVouch.Testing", "uid": "PayVouch.Testing" }
+      ],
+      "dest": "docs/api",
+      "disableGitFeatures": false,
+      "disableDefaultFilter": false
+    }
+  ],
+  "build": {
+    "content": [
+      { "files": ["README.md", "../README.md"] },
+      { "files": ["src/**/README.md"], "src": "." }
+    ],
+    "resource": [],
+    "overwrite": ["docs/api"],
+    "dest": "docs/site",
+    "globalMetadataFiles": []
+  }
+}

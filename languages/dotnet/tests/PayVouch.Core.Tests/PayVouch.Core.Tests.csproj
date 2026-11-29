@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <!-- xUnit method names use underscores. -->
+    <NoWarn>$(NoWarn);CA1707</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <ProjectReference Include="../../src/PayVouch.Core/PayVouch.Core.csproj" />
+    <ProjectReference Include="../../src/PayVouch.Testing/PayVouch.Testing.csproj" />
+    <ProjectReference Include="../../src/PayVouch.Storage.PostgreSql/PayVouch.Storage.PostgreSql.csproj" />
+    <ProjectReference Include="../../src/PayVouch.Providers/PayVouch.Providers.csproj" />
+    <ProjectReference Include="../../src/PayVouch.AspNetCore/PayVouch.AspNetCore.csproj" />
+    <ProjectReference Include="../../src/PayVouch.Providers.Paystack/PayVouch.Providers.Paystack.csproj" />
+    <ProjectReference Include="../../src/PayVouch.Providers.Privy/PayVouch.Providers.Privy.csproj" />
+    <ProjectReference Include="../../src/PayVouch.Conformance/PayVouch.Conformance.csproj" />
+  </ItemGroup>
+</Project>

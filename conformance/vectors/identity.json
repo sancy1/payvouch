@@ -1,0 +1,25 @@
+{
+  "status": "approved P0.4-S1",
+  "spec": "specification/operation-identity.md",
+  "publicRefPattern": "^pv-[0-9a-f]{32}$",
+  "note": "publicRef is not a security token; tenant checks always apply",
+  "valid": [
+    "pv-00000000000000000000000000000000",
+    "pv-0123456789abcdef0123456789abcdef",
+    "pv-ffffffffffffffffffffffffffffffff"
+  ],
+  "invalid": [
+    {"ref": "pv-0123456789ABCDEF0123456789ABCDEF", "why": "uppercase hex"},
+    {"ref": "pv-0123456789abcdef0123456789abcde", "why": "31 hex chars"},
+    {"ref": "pv-0123456789abcdef0123456789abcdef0", "why": "33 hex chars"},
+    {"ref": "PV-0123456789abcdef0123456789abcdef", "why": "uppercase prefix"},
+    {"ref": "pv-0123456789abcdef0123456789abcdeg", "why": "non-hex char g"},
+    {"ref": "0123456789abcdef0123456789abcdef", "why": "missing pv- prefix"},
+    {"ref": "pv-", "why": "empty body"},
+    {"ref": "paystack-ref-123", "why": "provider-style reference, not ours"}
+  ],
+  "providerCompatibility": {
+    "paystack": "pv- + 32 lowercase hex is inside documented charset (-, ., =, alphanumeric); length fine for transaction and transfer references",
+    "note": "per-provider mapping is the adapter's job; the core never sends publicRef to a provider without mapping"
+  }
+}

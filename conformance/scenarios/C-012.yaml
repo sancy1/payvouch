@@ -1,0 +1,12 @@
+id: C-012
+phase: 2
+title: Unbalanced posting is rejected
+features:
+- PV-13
+given:
+- empty ledger
+when:
+- post debit 100 and credit 90
+expect:
+  journals: 0
+from_reference_demo: false

@@ -1,0 +1,60 @@
+provider: fake2
+profile_version: 1
+reviewed_by: null
+reviewed_on: null
+review_by: null
+safe_for_retry: false
+safe_for_failover: false
+facts:
+  initiate_idempotency:
+    value: 'FAKE provider: same reference rejected as duplicate, not a documented idempotency key'
+    status: documented
+    evidence:
+    - fake provider contract (labelled fake, P3.3-S2)
+  concurrent_same_reference:
+    value: unverified
+    status: unverified
+    evidence: []
+  status_query:
+    value: 'GET /v2/status/:ref exists (fake)'
+    status: documented
+    evidence:
+    - fake provider contract (labelled fake, P3.3-S2)
+  not_found_conclusive:
+    value: 'Reference-not-found errors exist; whether any point makes not-found conclusive is unknown'
+    status: unverified
+    evidence: []
+  status_consistency_delay:
+    value: unverified
+    status: unverified
+    evidence: []
+  webhook_signature:
+    value: HMAC SHA-256 of request body with the secret, header x-fake2-signature
+    status: documented
+    evidence:
+    - fake provider contract (labelled fake, P3.3-S2)
+  webhook_signed_timestamp:
+    value: unverified
+    status: unverified
+    evidence: []
+  webhook_redelivery:
+    value: unverified
+    status: unverified
+    evidence: []
+  transaction_reference_rules:
+    value: 'FAKE provider: any string reference accepted'
+    status: documented
+    evidence:
+    - fake provider contract (labelled fake, P3.3-S2)
+  transfer_reference_rules:
+    value: unverified
+    status: unverified
+    evidence: []
+  refund:
+    value: unverified
+    status: unverified
+    evidence: []
+  rate_limits:
+    value: unverified
+    status: unverified
+    evidence: []

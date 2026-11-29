@@ -1,0 +1,13 @@
+id: C-006
+phase: 2
+title: 100 concurrent retries make exactly one second call
+features:
+- IN-01
+given:
+- 'state: NOT_EXECUTED from C-005'
+when:
+- request retry 100 times concurrently
+expect:
+  second_attempt_calls: 1
+  permits_consumed: 1
+from_reference_demo: true

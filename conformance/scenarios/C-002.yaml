@@ -1,0 +1,14 @@
+id: C-002
+phase: 1
+title: Same key with a different amount is refused
+features:
+- PV-04
+given:
+- 'provider: accept'
+when:
+- send 500 NGN with key k1
+- send 900 NGN with key k1
+expect:
+  second_result: CONFLICT
+  provider_calls: 1
+from_reference_demo: true

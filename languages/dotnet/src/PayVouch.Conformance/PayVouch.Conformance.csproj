@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Description>Public conformance suite for third-party PayVouch provider adapters. Framework-agnostic: call from xUnit, NUnit, MSTest or any runner.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PayVouch.Core\PayVouch.Core.csproj" />
+  </ItemGroup>
+
+</Project>

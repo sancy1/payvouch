@@ -1,0 +1,22 @@
+{
+    "name":  "payvouch-workspace",
+    "private":  true,
+    "version":  "0.0.0",
+    "type":  "module",
+    "engines":  {
+                    "node":  "\u003e=22"
+                },
+    "workspaces":  [
+                       "packages/*"
+                   ],
+    "scripts":  {
+                    "build":  "tsc -b",
+                    "test":  "tsc -b \u0026\u0026 node --test \"packages/*/dist/**/*.test.js\"",
+                    "docs":  "typedoc"
+                },
+    "devDependencies":  {
+                            "typescript":  "~5.9.3",
+                            "@types/node":  "^22.10.0",
+                            "typedoc":  "^0.28.0"
+                        }
+}

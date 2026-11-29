@@ -1,0 +1,16 @@
+id: C-003
+phase: 1
+title: Lost response resolves to success with one charge
+features:
+- PV-06
+given:
+- 'provider: accept_then_lose_response'
+- 'query: succeeded'
+when:
+- send request
+- run resolver
+expect:
+  before_resolution: UNKNOWN
+  final: SUCCEEDED
+  provider_calls: 1
+from_reference_demo: true

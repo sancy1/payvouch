@@ -1,0 +1,104 @@
+{
+  "status": "draft, confirm in P0.4-S1",
+  "method": "largest remainder; ties to earliest part; non-negative amounts, positive weight sum; intermediate maths must not overflow",
+  "vectors": [
+    {
+      "amountMinor": "10000",
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "expected": [
+        "3334",
+        "3333",
+        "3333"
+      ]
+    },
+    {
+      "amountMinor": "100",
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "expected": [
+        "34",
+        "33",
+        "33"
+      ]
+    },
+    {
+      "amountMinor": "1",
+      "weights": [
+        1,
+        1
+      ],
+      "expected": [
+        "1",
+        "0"
+      ]
+    },
+    {
+      "amountMinor": "5",
+      "weights": [
+        7,
+        3
+      ],
+      "expected": [
+        "4",
+        "1"
+      ]
+    },
+    {
+      "amountMinor": "0",
+      "weights": [
+        1,
+        2
+      ],
+      "expected": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "amountMinor": "1000",
+      "weights": [
+        50,
+        30,
+        20
+      ],
+      "expected": [
+        "500",
+        "300",
+        "200"
+      ]
+    },
+    {
+      "amountMinor": "101",
+      "weights": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "expected": [
+        "26",
+        "25",
+        "25",
+        "25"
+      ]
+    },
+    {
+      "amountMinor": "9223372036854775807",
+      "weights": [
+        1,
+        1
+      ],
+      "expected": [
+        "4611686018427387904",
+        "4611686018427387903"
+      ]
+    }
+  ]
+}

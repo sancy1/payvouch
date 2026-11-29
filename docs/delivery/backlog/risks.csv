@@ -1,0 +1,12 @@
+id,risk,response,owner,status
+R1,Scope is far larger than one person can finish,"Ship release 1, find users and help before Phase 2 onward",Founder,Open
+R2,"A provider may offer no conclusive proof of non-execution","Operations stay Unknown and go to a person; say so to users; adapters without proof never enable retry or failover",Founder,Open
+R3,No real provider adapter is contributed or verified,"Prove neutrality with fakes; real adapters are optional and labelled unverified until profiled",Founder,Open
+R4,Host application is compromised,State the limit; least privilege; boundary service later,Founder,Open
+R5,No independent reviewer is funded,Stay on preview releases; make no production claim,Founder,Open
+R6,Provider behaviour changes,IN-02 profiles expire and fail closed,Founder,Open
+R7,Regulation or standards change,Re-check primary sources at the sprint that uses them,Founder,Open
+R8,Append-only records conflict with privacy erasure duties,Keep personal data out of records or separately erasable; legal review in P0.5,Founder,Open
+R9,AI-written code or research is wrong but confident,"Tests first, evidence records, human review of money and security code",Founder,Open
+R10,A mature competitor already covers the need,P0.6 review and P0.7 interviews feed a real no-go option,Founder,Open
+R11,User interviews not yet conducted (0 of 10),"Shortfall recorded in docs/research/interviews/README.md; owner to recruit; no roadmap change without a recorded decision",Founder,Open

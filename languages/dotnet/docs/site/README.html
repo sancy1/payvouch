@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>PayVouch for C# / .NET 10 </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="PayVouch for C# / .NET 10 ">
+    
+    
+      <link rel="shortcut icon" href="favicon.ico">
+      <link rel="stylesheet" href="styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="styles/docfx.css">
+      <link rel="stylesheet" href="styles/main.css">
+      <meta property="docfx:navrel" content="">
+      <meta property="docfx:tocrel" content="">
+    
+    
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="index.html">
+                <img id="logo" class="svg" src="logo.svg" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div role="main" class="container body-content hide-when-search">
+        <div class="article row grid">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="payvouch-for-c--net-10">PayVouch for C# / .NET 10</h1>
+
+<p>Skeleton, version 0.0.0. It defines structure and draft contracts only: <strong>it cannot take or protect a payment.</strong></p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>.NET 10 SDK</li>
+<li>Docker (for PostgreSQL)</li>
+</ul>
+<h2 id="commands">Commands</h2>
+<pre><code>make setup   # restore
+make build
+make test    # xUnit tests
+</code></pre>
+<h2 id="layout">Layout</h2>
+<pre><code>dotnet/
+  PayVouch.slnx  global.json  Directory.Build.props  Directory.Packages.props
+  src/PayVouch.Core/                 src/PayVouch.Storage.PostgreSql/
+  src/PayVouch.Providers.Paystack/   src/PayVouch.Webhooks/
+  src/PayVouch.AspNetCore/           src/PayVouch.Testing/
+  tests/PayVouch.Core.Tests/         samples/SampleShop/
+</code></pre>
+<h2 id="modules">Modules</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Responsibility</th>
+<th>First sprint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PayVouch.Core</td>
+<td>Core: money, intent, identity, idempotency, states, outcomes, ports</td>
+<td>P1.3</td>
+</tr>
+<tr>
+<td>PayVouch.Storage.PostgreSql</td>
+<td>PostgreSQL storage adapter</td>
+<td>P1.2-S2</td>
+</tr>
+<tr>
+<td>PayVouch.Testing</td>
+<td>Fake provider and conformance runner</td>
+<td>P1.2-S1</td>
+</tr>
+<tr>
+<td>PayVouch.Providers.Paystack</td>
+<td>Optional provider adapter (example: Paystack); built only after its profile is verified</td>
+<td>on demand (P3.3+)</td>
+</tr>
+<tr>
+<td>PayVouch.Webhooks</td>
+<td>Webhook verification and inbox</td>
+<td>P1.6-S1</td>
+</tr>
+<tr>
+<td>PayVouch.AspNetCore</td>
+<td>Web framework integration</td>
+<td>P1.6-S4</td>
+</tr>
+<tr>
+<td>samples/SampleShop</td>
+<td>Sample shop</td>
+<td>P1.6-S4</td>
+</tr>
+</tbody>
+</table>
+<h2 id="language-traps-to-guard-against">Language traps to guard against</h2>
+<ul>
+<li>Never <code>float</code>/<code>double</code> for money; use <code>long</code> minor units with <code>checked</code> arithmetic.</li>
+<li>HttpClient resilience handlers can retry writes. Disable them for payment calls.</li>
+<li>A cancelled token after dispatch means Unknown, not cancelled.</li>
+<li>Records print all members; override printing on sensitive types.</li>
+</ul>
+<h2 id="where-to-start">Where to start</h2>
+<p>Complete Phase 0 once for the whole project. Then follow docs/delivery/prompts/P1 in dependency order.
+The sprint prompts name C# types; use this language's equivalent. See ../../AGENTS.md.</p>
+<h2 id="independence">Independence</h2>
+<p>Own build, tests, version and CI workflow (.github/workflows/dotnet.yml). Never import code from another language folder.</p>
+<h2 id="nuget-publishing">NuGet publishing</h2>
+<p>Packages: PayVouch.Core, PayVouch.Providers, PayVouch.Providers.Paystack, PayVouch.Providers.Privy, PayVouch.Storage.PostgreSql, PayVouch.AspNetCore, PayVouch.Webhooks, PayVouch.Testing (v0.1.0).</p>
+<ul>
+<li>Pack: <code>dotnet pack PayVouch.slnx -c Release</code></li>
+<li>CI: <code>.github/workflows/dotnet.yml</code> packs on every test pass; publish to NuGet.org runs on tags <code>dotnet-v*</code> using the <code>NUGET_API_KEY</code> secret.</li>
+<li>Manual publish: <code>dotnet nuget push src/*/bin/Release/*.nupkg --source https://api.nuget.org/v3/index.json --api-key &lt;KEY&gt; --skip-duplicate</code></li>
+<li>PayVouch.Testing is labelled fake/simulator � do not use in production payment paths.</li>
+</ul>
+<h2 id="documentation">Documentation</h2>
+<ul>
+<li>XML doc comments (///) compile into <code>.xml</code> files shipped inside each NuGet package.</li>
+<li>Full API site: <code>make docs</code> (DocFX via local tool manifest) -&gt; <code>docs/site</code>.</li>
+<li>Package READMEs are packed into each <code>.nupkg</code>.</li>
+</ul>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      
+      <span>Generated by <strong>DocFX</strong></span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="styles/docfx.js"></script>
+    <script type="text/javascript" src="styles/main.js"></script>
+  </body>
+</html>

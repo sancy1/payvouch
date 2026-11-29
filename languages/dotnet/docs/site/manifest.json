@@ -1,0 +1,101 @@
+{
+  "source_base_path": "C:/Users/HP/Desktop/payvouch/languages/dotnet",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Conceptual",
+      "source_relative_path": "README.md",
+      "output": {
+        ".html": {
+          "relative_path": "README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/PayVouch.AspNetCore/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/PayVouch.AspNetCore/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/PayVouch.Core/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/PayVouch.Core/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/PayVouch.Providers.Paystack/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/PayVouch.Providers.Paystack/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/PayVouch.Providers.Privy/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/PayVouch.Providers.Privy/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/PayVouch.Providers/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/PayVouch.Providers/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/PayVouch.Storage.PostgreSql/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/PayVouch.Storage.PostgreSql/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/PayVouch.Testing/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/PayVouch.Testing/README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "src/PayVouch.Webhooks/README.md",
+      "output": {
+        ".html": {
+          "relative_path": "src/PayVouch.Webhooks/README.html"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

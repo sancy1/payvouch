@@ -1,0 +1,323 @@
+task_id,sprint_id,task,status
+P0.1-S1-T01,P0.1-S1,Write the product definition and non-goals,Done
+P0.1-S1-T02,P0.1-S1,List actors and each one's responsibility,Done
+P0.1-S1-T03,P0.1-S1,"Catalogue operations (initiate, authorise, capture, cancel, refund, payout, status, webhook, reconciliation import): moves money?, may end Unknown?, separate operation identity?, first phase that supports it",Done
+P0.1-S1-T04,P0.1-S1,Record success measures,Done
+P0.2-S1-T01,P0.2-S1,Register official documentation pages with access dates for each candidate provider,Done
+P0.2-S1-T02,P0.2-S1,Write the probe checklist (same reference, unknown reference, post-initiation query, abandoned checkout, webhook signature, duplicate delivery, refund),Done
+P0.2-S1-T03,P0.2-S1,"Probe in test/sandbox mode ONLY for providers the team already has access to; record which were probed and which are documentation-only",Done
+P0.2-S1-T04,P0.2-S1,Record reference character and length rules separately for transactions and transfers, per provider,Done
+P0.2-S1-T05,P0.2-S1,Record whether any point exists after which 'not found' proves non-execution, per provider,Done
+P0.2-S2-T01,P0.2-S2,For each candidate provider, check documentation coverage and sandbox access only if it already exists,Done
+P0.2-S2-T02,P0.2-S2,"Repeat the P0.2-S1 questions, including any idempotency header, its retention window and webhook signature scheme",Done
+P0.2-S2-T03,P0.2-S2,Compare the candidate providers,Done
+P0.2-S2-T04,P0.2-S2,Record a decision per provider: approved for adapter design / more evidence needed / deferred / rejected,Done
+P0.2-S3-T01,P0.2-S3,Fill conformance/provider-profiles/<name>/profile.yaml from the kit schema,Done
+P0.2-S3-T02,P0.2-S3,Default every unproven fact to its unsafe value,Done
+P0.2-S3-T03,P0.2-S3,"Hand-review and record reviewer, date and review-by date",Not started
+P0.3-S1-T01,P0.3-S1,"List assets, actors and trust boundaries for in-process and boundary-service modes",Done
+P0.3-S1-T02,P0.3-S1,"Draw flows: financial write, webhook, resolution, permit, ledger posting, evidence log",Done
+P0.3-S1-T03,P0.3-S1,Apply STRIDE per flow,Done
+P0.3-S1-T04,P0.3-S1,"Write abuse cases (lost response, replay, forged webhook, refund race, stale worker, cross-tenant, stolen key, malicious host)",Done
+P0.3-S1-T05,P0.3-S1,Write security invariants that will become tests,Done
+P0.4-S1-T01,P0.4-S1,"Money: 64-bit integer minor units, currency exponent table, checked arithmetic, largest-remainder allocation, JSON string",Done
+P0.4-S1-T02,P0.4-S1,"Intent: schema, RFC 8785 (JCS) canonical JSON with amounts as strings, SHA-256, versioning",Done
+P0.4-S1-T03,P0.4-S1,Identity: UUIDv7 internal ID; provider-safe public reference (proposed: 'pv-' + 32 lowercase hex),Done
+P0.4-S1-T04,P0.4-S1,"Idempotency: scope (tenant, key), fingerprint, 400/409/422, two lifetimes",Done
+P0.4-S2-T01,P0.4-S2,"Transition table for four dimensions (execution, amount, settlement, dispute)",Done
+P0.4-S2-T02,P0.4-S2,Outcomes Succeeded / Rejected / Unknown plus resolution results including NotExecuted,Done
+P0.4-S2-T03,P0.4-S2,Error and decline taxonomy with HTTP mapping,Done
+P0.4-S2-T04,P0.4-S2,"Adapter operations, capability flags, cancellation and timeout meaning",Done
+P0.4-S2-T05,P0.4-S2,"Webhook rules: raw bytes, constant-time check, deduplication, server-side confirmation",Done
+P0.4-S3-T01,P0.4-S3,"Outline permit evidence rules, binding and one-time consumption",Done
+P0.4-S3-T02,P0.4-S3,Outline journal entry and balancing rule,Done
+P0.4-S3-T03,P0.4-S3,Outline evidence-chain entry,Done
+P0.5-S1-T01,P0.5-S1,Review database/design/data-model.sql from the kit,Done
+P0.5-S1-T02,P0.5-S1,"Document each transaction: tables, locks, isolation level, retryable errors, crash-after-commit behaviour",Done
+P0.5-S1-T03,P0.5-S1,Leases and fencing tokens,Done
+P0.5-S1-T04,P0.5-S1,"Migration, backup, restore and retention policy, including personal-data erasure against append-only records",Done
+P0.5-S1-T05,P0.5-S1,Architecture decision records ADR-001 to ADR-010,Done
+P0.6-S1-T01,P0.6-S1,"Review Hyperswitch, Hyperswitch Prism, Kill Bill, PayKit (ROROK20), payment-module (Hanzla831) and ledger engines",Done
+P0.6-S1-T02,P0.6-S1,Decide reuse behind PV-20 and for the ledger export,Done
+P0.6-S1-T03,P0.6-S1,Search prior art for IN-01 to IN-08,Done
+P0.6-S1-T04,P0.6-S1,Check name on registries and trademark databases,Done
+P0.6-S1-T05,P0.6-S1,Confirm licence (Apache-2.0 proposed) with qualified advice,Done
+P0.7-S1-T01,P0.7-S1,Prepare non-leading interview guide,Done
+P0.7-S1-T02,P0.7-S1,Recruit about ten target users,Not started
+P0.7-S1-T03,P0.7-S1,Record anonymised notes with consent,Not started
+P0.7-S1-T04,P0.7-S1,"Synthesise problems, adoption barriers and scope implications",Not started
+P0.8-S1-T01,P0.8-S1,Assemble evidence,Done
+P0.8-S1-T02,P0.8-S1,Walk the gate table in templates/phase-gate.md,Done
+P0.8-S1-T03,P0.8-S1,Record open risks with owners,Done
+P0.8-S1-T04,P0.8-S1,Record the decision,Done
+P1.1-S1-T01,P1.1-S1,Create layout from the plan,Done
+P1.1-S1-T02,P1.1-S1,.NET 10 solution with nullable and warnings as errors,Done
+P1.1-S1-T03,P1.1-S1,"Protected main branch and review rule for money, state and crypto code (solo: recorded delayed self-review plus external review at gates)",Done
+P1.1-S1-T04,P1.1-S1,"Static, dependency, secret and licence scanning with pinned actions",Done
+P1.1-S1-T05,P1.1-S1,SECURITY.md and private reporting,Done
+P1.1-S2-T01,P1.1-S2,ISecretSource abstraction,Done
+P1.1-S2-T02,P1.1-S2,SecretString and Sensitive<T> that print [REDACTED] and refuse serialisation,Done
+P1.1-S2-T03,P1.1-S2,Log filter for Luhn-valid numbers and key prefixes,Done
+P1.1-S2-T04,P1.1-S2,Refuse to start with a live key in a development environment,Done
+P1.1-S2-T05,P1.1-S2,Rotation hook,Done
+P1.1-S2-T06,P1.1-S2,Document that memory wiping is best-effort,Done
+P1.2-S1-T01,P1.2-S1,"Scripted fake provider: accept, reject, delay, lose response, answer not-found, send/duplicate/reorder webhooks",Done
+P1.2-S1-T02,P1.2-S1,Runner for the kit's scenario files,Done
+P1.2-S1-T03,P1.2-S1,Injectable clock,Done
+P1.2-S1-T04,P1.2-S1,Port the reference-core scenarios as failing tests,Done
+P1.2-S2-T01,P1.2-S2,Migrations from the reviewed design,Done
+P1.2-S2-T02,P1.2-S2,Storage interface,Done
+P1.2-S2-T03,P1.2-S2,Separate migration and runtime roles,Done
+P1.2-S2-T04,P1.2-S2,Containerised PostgreSQL in CI,Done
+P1.2-S2-T05,P1.2-S2,Mandatory tenant context,Done
+P1.3-S1-T01,P1.3-S1,Money value type,Done
+P1.3-S1-T02,P1.3-S1,Currency table generated from one data file,Done
+P1.3-S1-T03,P1.3-S1,Checked arithmetic and allocation,Done
+P1.3-S1-T04,P1.3-S1,Strict JSON converter,Done
+P1.3-S2-T01,P1.3-S2,Immutable intent with versions,Done
+P1.3-S2-T02,P1.3-S2,Canonical serialiser per specification,Done
+P1.3-S2-T03,P1.3-S2,SHA-256 digest,Done
+P1.3-S2-T04,P1.3-S2,Metadata limits and sensitive-data screening,Done
+P1.3-S3-T01,P1.3-S3,"Operation, attempt, provider reference, business event types",Done
+P1.3-S3-T02,P1.3-S3,UUIDv7 and public reference with provider-safe characters,Done
+P1.3-S3-T03,P1.3-S3,Reference resolution queries,Done
+P1.4-S1-T01,P1.4-S1,Generate from the specification table,Done
+P1.4-S1-T02,P1.4-S1,"Four dimensions (settlement and dispute stored, exercised later)",Done
+P1.4-S1-T03,P1.4-S1,Optimistic version,Done
+P1.4-S1-T04,P1.4-S1,Quarantine unmapped status,Done
+P1.4-S2-T01,P1.4-S2,"Operations for initiate, status and webhook verification (capture/refund declared, not implemented)",Done
+P1.4-S2-T02,P1.4-S2,Capability flags and profile loading,Done
+P1.4-S2-T03,P1.4-S2,Error taxonomy mapping,Done
+P1.4-S2-T04,P1.4-S2,Contract test suite run against the fake,Done
+P1.5-S1-T01,P1.5-S1,Atomic insert reservation,Done
+P1.5-S1-T02,P1.5-S1,Fingerprint,Done
+P1.5-S1-T03,P1.5-S1,400/409/422 behaviour,Done
+P1.5-S1-T04,P1.5-S1,Separate response expiry from uniqueness record,Done
+P1.5-S2-T01,P1.5-S2,Commit attempt before dispatch,Done
+P1.5-S2-T02,P1.5-S2,Succeeded/Rejected/Unknown,Done
+P1.5-S2-T03,P1.5-S2,Deadline on every provider call and no automatic write retry,Done
+P1.5-S2-T04,P1.5-S2,Operation-level concurrency with fencing,Done
+P1.5-S2-T05,P1.5-S2,Any exception after dispatch maps to Unknown unless non-dispatch is proven,Done
+P1.5-S3-T01,P1.5-S3,Resolver schedule with backoff,Done
+P1.5-S3-T02,P1.5-S3,Evidence records,Done
+P1.5-S3-T03,P1.5-S3,NotExecuted only per profile rules (otherwise stays Unknown),Done
+P1.5-S3-T04,P1.5-S3,Conflicting evidence opens a case,Done
+P1.5-S3-T05,P1.5-S3,Audited manual resolution command,Done
+P1.5-S4-T01,P1.5-S4,Sweeper marks stale in-flight as Unknown,Done
+P1.5-S4-T02,P1.5-S4,Leases and fencing tokens,Done
+P1.5-S4-T03,P1.5-S4,Resumable jobs,Done
+P1.5-S4-T04,P1.5-S4,Crash injection at every step,Done
+P1.6-S1-T01,P1.6-S1,Verify over raw bytes in constant time before parsing,Done
+P1.6-S1-T02,P1.6-S1,Body size limit,Done
+P1.6-S1-T03,P1.6-S1,Unique event identity retained at least as long as the provider redelivers,Done
+P1.6-S1-T04,P1.6-S1,Acknowledge after durable store,Done
+P1.6-S1-T05,P1.6-S1,Confirm with the provider before changing money state,Done
+P1.6-S1-T06,P1.6-S1,Dead-letter and replay,Done
+P1.6-S1-T07,P1.6-S1,"Minimum PV-37 slice: TLS-only, certificate validation, clock check",Done
+P1.6-S2-T01,P1.6-S2,Initiate and verify transaction,Done
+P1.6-S2-T02,P1.6-S2,Map statuses using P0.2 evidence,Done
+P1.6-S2-T03,P1.6-S2,Return redirect 'next action' with expiry (minimum PV-24 slice),Done
+P1.6-S2-T04,P1.6-S2,Return endpoint ignores result parameters and verifies server-side,Done
+P1.6-S2-T05,P1.6-S2,"Compare amount, currency and reference on confirmation",Done
+P1.6-S3-T01,P1.6-S3,Write outcome event in the same transaction as the state change,Done
+P1.6-S3-T02,P1.6-S3,Polling dispatcher to an application handler with processed IDs,Done
+P1.6-S3-T03,P1.6-S3,Append-only audit events,Done
+P1.6-S3-T04,P1.6-S3,"Counters for Unknown age, duplicates and webhook lag",Done
+P1.6-S4-T01,P1.6-S4,One-call registration,Done
+P1.6-S4-T02,P1.6-S4,"Initiate, get status, webhook endpoint, resolve",Done
+P1.6-S4-T03,P1.6-S4,Sample shop,Done
+P1.6-S4-T04,P1.6-S4,Quick start and failure guide,Done
+P1.7-S1-T01,P1.7-S1,Run the gate checklist,Done
+P1.7-S1-T02,P1.7-S1,"Mutation and fuzz tests on money, state, webhook",Done
+P1.7-S1-T03,P1.7-S1,"SBOM, provenance and signed package",Done
+P1.7-S1-T04,P1.7-S1,Fix findings,Done
+P1.7-S1-T05,P1.7-S1,Write limits statement,Done
+P2.1-S1-T01,P2.1-S1,"Write full ledger, permit, fuse and budget specifications with vectors",Done
+P2.1-S1-T02,P2.1-S1,Hash-linked entries,Done
+P2.1-S1-T03,P2.1-S1,Signed checkpoints stored outside the database using a platform key service or established library,Done
+P2.1-S1-T04,P2.1-S1,verify() reporting first bad link,Done
+P2.2-S1-T01,P2.2-S1,"Evidence rules per provider profile (confirmed rejection, proven never dispatched, confirmed cancellation, conclusive absence, or a verified provider rule that a resend with the same reference cannot execute twice)",Done
+P2.2-S1-T02,P2.2-S1,"Permit bound to operation, intent digest, amount, provider, expiry",Done
+P2.2-S1-T03,P2.2-S1,At most one unconsumed permit per operation,Done
+P2.2-S1-T04,P2.2-S1,Consumption and new attempt in one transaction,Done
+P2.3-S1-T01,P2.3-S1,Relay interface,Done
+P2.3-S1-T02,P2.3-S1,Per-operation ordering key,Done
+P2.3-S1-T03,P2.3-S1,Inbox deduplication,Done
+P2.3-S1-T04,P2.3-S1,Retention and dead letters,Done
+P2.3-S2-T01,P2.3-S2,Wrap an established library,Done
+P2.3-S2-T02,P2.3-S2,"Order: validate, reserve, policy, rate limit, bulkhead, breaker, retry, timeout, adapter, persist",Done
+P2.3-S2-T03,P2.3-S2,Read retries and read hedging only,Done
+P2.3-S2-T04,P2.3-S2,Every write retry requires a permit,Done
+P2.3-S3-T01,P2.3-S3,"Hard, soft, authentication-required, unknown",Done
+P2.3-S3-T02,P2.3-S3,Configurable budgets with conservative defaults confirmed against current scheme and provider rules,Done
+P2.3-S3-T03,P2.3-S3,Audit each decision,Done
+P2.4-S1-T01,P2.4-S1,"Accounts, journals, lines",Done
+P2.4-S1-T02,P2.4-S1,Balanced per currency enforced by a deferred database constraint or trigger,Done
+P2.4-S1-T03,P2.4-S1,Unique business-event ID,Done
+P2.4-S1-T04,P2.4-S1,Reversal entries,Done
+P2.4-S1-T05,P2.4-S1,Export interface,Done
+P2.5-S1-T01,P2.5-S1,"Available, pending, reserved, settled projections",Done
+P2.5-S1-T02,P2.5-S1,"Hold, capture, release",Done
+P2.5-S1-T03,P2.5-S1,Conditional updates or row locks,Done
+P2.5-S1-T04,P2.5-S1,Unknown keeps its hold,Done
+P2.6-S1-T01,P2.6-S1,Refund as its own operation,Done
+P2.6-S1-T02,P2.6-S1,Reserve refundable amount atomically counting pending and Unknown,Done
+P2.6-S1-T03,P2.6-S1,Paystack refund adapter after verification,Done
+P2.6-S1-T04,P2.6-S1,Void where supported,Done
+P2.6-S1-T05,P2.6-S1,Dispute records with deadlines,Done
+P2.7-S1-T01,P2.7-S1,Rule registry,Done
+P2.7-S1-T02,P2.7-S1,Synchronous and scheduled rules,Done
+P2.7-S1-T03,P2.7-S1,Breach freezes the affected flow and opens a case,Done
+P2.8-S1-T01,P2.8-S1,Importers for Paystack settlement data and one bank format,Done
+P2.8-S1-T02,P2.8-S1,camt.053 importer,Done
+P2.8-S1-T03,P2.8-S1,"Match by reference, then amount, currency, date with declared tolerance",Done
+P2.8-S1-T04,P2.8-S1,Classified breaks with owner and age,Done
+P2.8-S1-T05,P2.8-S1,Feed evidence to resolver,Done
+P2.8-S2-T01,P2.8-S2,mTLS option,Done
+P2.8-S2-T02,P2.8-S2,Canonical form with nonce and timestamp for PayVouch's own messages,Done
+P2.8-S2-T03,P2.8-S2,Schema validation,Done
+P2.8-S2-T04,P2.8-S2,Clock-drift health check,Done
+P2.8-S3-T01,P2.8-S3,OpenTelemetry traces and metrics,Done
+P2.8-S3-T02,P2.8-S3,"Unknown count/age, duplicate suppressions, webhook lag, breaks",Done
+P2.8-S3-T03,P2.8-S3,Alert and runbook starters,Done
+P2.9-S1-T01,P2.9-S1,"Atomic counters per tenant, rail, direction",Done
+P2.9-S1-T02,P2.9-S1,Total and rate limits,Done
+P2.9-S1-T03,P2.9-S1,"Hold, do not discard",Done
+P2.9-S1-T04,P2.9-S1,Audited manual reset by a named role,Done
+P2.9-S2-T01,P2.9-S2,Reserve with operation identity,Done
+P2.9-S2-T02,P2.9-S2,Release only on confirmed rejection or proven non-execution,Done
+P2.9-S2-T03,P2.9-S2,remaining = limit - spent - reserved - unknown,Done
+P2.10-S1-T01,P2.10-S1,Gate checklist,Done
+P2.10-S1-T02,P2.10-S1,Fault-injection soak,Done
+P2.10-S1-T03,P2.10-S1,Model check permit and ledger,Done
+P2.10-S1-T04,P2.10-S1,External review of money code if funded,Done
+P2.10-S1-T05,P2.10-S1,Freeze specification 0.9 for Java,Done
+P3.1-S1-T01,P3.1-S1,Deny by default,Done
+P3.1-S1-T02,P3.1-S1,Object-level checks,Done
+P3.1-S1-T03,P3.1-S1,Row-level security where used,Done
+P3.1-S1-T04,P3.1-S1,Per-service credentials,Done
+P3.1-S1-T05,P3.1-S1,Cross-tenant test per public method and endpoint,Done
+P3.2-S1-T01,P3.2-S1,"Sign, verify, encrypt interface",Done
+P3.2-S1-T02,P3.2-S1,Key ID and version on protected objects,Done
+P3.2-S1-T03,P3.2-S1,Software test provider and one PKCS#11 or cloud KMS provider,Done
+P3.2-S2-T01,P3.2-S2,Opaque references,Done
+P3.2-S2-T02,P3.2-S2,Encrypted provider tokens,Done
+P3.2-S2-T03,P3.2-S2,Hosted fields or pages,Done
+P3.2-S2-T04,P3.2-S2,Revocation and deletion,Done
+P3.3-S1-T01,P3.3-S1,Profile versioning and review dates,Done
+P3.3-S1-T02,P3.3-S1,Scheduled sandbox probes,Done
+P3.3-S1-T03,P3.3-S1,Expired or drifted fact becomes unsafe,Done
+P3.3-S1-T04,P3.3-S1,IN-01 reads the live profile status,Done
+P3.3-S2-T01,P3.3-S2,Implement the provider approved in P0.2-S2 (Flutterwave unless deferred),Done
+P3.3-S2-T02,P3.3-S2,Its webhook scheme and profile,Done
+P3.3-S2-T03,P3.3-S2,Contract suite,Done
+P3.3-S3-T01,P3.3-S3,Explainable rules,Done
+P3.3-S3-T02,P3.3-S3,Failover requires a permit,Done
+P3.3-S3-T03,P3.3-S3,Detect late success from the first provider and void or refund,Done
+P3.4-S1-T01,P3.4-S1,Durable step log,Done
+P3.4-S1-T02,P3.4-S1,Compensations,Done
+P3.4-S1-T03,P3.4-S1,Pause on Unknown,Done
+P3.4-S1-T04,P3.4-S1,Manual intervention state,Done
+P3.4-S2-T01,P3.4-S2,Action types with expiry and resumption,Done
+P3.4-S2-T02,P3.4-S2,Server-side confirmation on return,Done
+P3.4-S2-T03,P3.4-S2,Provider-run 3-D Secure orchestration,Done
+P3.4-S3-T01,P3.4-S3,"Typed families the two providers support (bank transfer, USSD, cards first)",Done
+P3.4-S3-T02,P3.4-S3,"Delayed, abandoned, wrong-amount and returned paths",Done
+P3.5-S1-T01,P3.5-S1,Challenge from intent digest and single-use nonce,Done
+P3.5-S1-T02,P3.5-S1,Recompute before execution,Done
+P3.5-S1-T03,P3.5-S1,Store displayed text,Done
+P3.5-S2-T01,P3.5-S2,Identity provider and mature WebAuthn library adapters,Done
+P3.5-S2-T02,P3.5-S2,Step-up policy,Done
+P3.5-S2-T03,P3.5-S2,Result as evidence,Done
+P3.5-S3-T01,P3.5-S3,M-of-N bound to digest,Done
+P3.5-S3-T02,P3.5-S3,Initiator excluded,Done
+P3.5-S3-T03,P3.5-S3,Expiry and revocation,Done
+P3.5-S3-T04,P3.5-S3,Logged emergency override,Done
+P3.5-S4-T01,P3.5-S4,Device-bound sessions where available,Done
+P3.5-S4-T02,P3.5-S4,Cooling period and lower limits after sensitive change,Done
+P3.5-S4-T03,P3.5-S4,Notify trusted channel,Done
+P3.6-S1-T01,P3.6-S1,ASP.NET Core middleware,Done
+P3.6-S1-T02,P3.6-S1,CSP and script inventory helpers,Done
+P3.6-S1-T03,P3.6-S1,Velocity limits,Done
+P3.6-S1-T04,P3.6-S1,Input limits and outbound allow-list,Done
+P3.6-S2-T01,P3.6-S2,Read-only taps with redaction at source,Done
+P3.6-S2-T02,P3.6-S2,"Findings: duplicates, unverified callbacks, illegal transitions, unresolved timeouts",Done
+P3.7-S1-T01,P3.7-S1,Gate checklist,Done
+P3.7-S1-T02,P3.7-S1,Penetration test of tenant boundary,Done
+P3.7-S1-T03,P3.7-S1,Outage and drift drills,Done
+P4.1-S1-T01,P4.1-S1,Rate source interface,Done
+P4.1-S1-T02,P4.1-S1,Quote with expiry,Done
+P4.1-S1-T03,P4.1-S1,Declared rounding,Done
+P4.1-S1-T04,P4.1-S1,Reference rates display-only,Done
+P4.1-S2-T01,P4.1-S2,Finality profile per adapter,Done
+P4.1-S2-T02,P4.1-S2,Stages and reversal window,Done
+P4.1-S2-T03,P4.1-S2,'May I release at this risk level?' query,Done
+P4.1-S3-T01,P4.1-S3,Re-check Swift structured-address timetable first (cut-over was postponed in 2026),Done
+P4.1-S3-T02,P4.1-S3,Models from official schemas,Done
+P4.1-S3-T03,P4.1-S3,Validation and usage profiles,Done
+P4.2-S1-T01,P4.2-S1,Evaluate an established policy engine first,Done
+P4.2-S1-T02,P4.2-S1,"Versioned rules with effective date, reviewer, source",Done
+P4.2-S1-T03,P4.2-S1,Nigeria profile drafted from current primary sources,Done
+P4.2-S2-T01,P4.2-S2,Signals with source and age,Done
+P4.2-S2-T02,P4.2-S2,Deterministic limits always apply,Done
+P4.2-S2-T03,P4.2-S2,Shadow mode,Done
+P4.2-S2-T04,P4.2-S2,Declared failure behaviour,Done
+P4.2-S3-T01,P4.2-S3,Name-enquiry adapter for the first market,Done
+P4.2-S3-T02,P4.2-S3,"Match, close, no match, unavailable",Done
+P4.2-S3-T03,P4.2-S3,Cooling period for changed details,Done
+P4.2-S4-T01,P4.2-S4,Result model with list version and time,Done
+P4.2-S4-T02,P4.2-S4,Hold and review queue,Done
+P4.2-S4-T03,P4.2-S4,Exports,Done
+P4.3-S1-T01,P4.3-S1,New-payee bound using payee identity,Done
+P4.3-S1-T02,P4.3-S1,Reset through PV-30,Done
+P4.3-S1-T03,P4.3-S1,Migrate from manual reset,Done
+P4.4-S1-T01,P4.4-S1,Canonical records,Done
+P4.4-S1-T02,P4.4-S1,Salted selective disclosure,Done
+P4.4-S1-T03,P4.4-S1,Classical signature,Done
+P4.4-S1-T04,P4.4-S1,Offline verifier and published vectors,Done
+P4.4-S2-T01,P4.4-S2,Declare expected differences in intent,Done
+P4.4-S2-T02,P4.4-S2,"Run at acceptance, webhook and reconciliation",Done
+P4.4-S2-T03,P4.4-S2,Hold and open case,Done
+P4.5-S1-T01,P4.5-S1,Configurable deadlines taken from current primary sources,Done
+P4.5-S1-T02,P4.5-S1,Timeline from receipts,Done
+P4.5-S1-T03,P4.5-S1,Redacted JSON and CSV,Done
+P4.6-S1-T01,P4.6-S1,Gate checklist,Done
+P4.6-S1-T02,P4.6-S1,Privacy review,Done
+P4.6-S1-T03,P4.6-S1,Sample month reconciliation and case export,Done
+P5.1-S1-T01,P5.1-S1,Reference deployment,Done
+P5.1-S1-T02,P5.1-S1,Boundary-service design and its authentication,Done
+P5.1-S1-T03,P5.1-S1,"Backup, restore, failover rules",Done
+P5.1-S1-T04,P5.1-S1,Restore runs invariants and reconciliation,Done
+P5.2-S1-T01,P5.2-S1,Operation identity per invoice and period,Done
+P5.2-S1-T02,P5.2-S1,Dunning stages using PV-12 budgets,Done
+P5.2-S1-T03,P5.2-S1,Consent references,Done
+P5.3-S1-T01,P5.3-S1,"Limits per payment, period, payee, category, expiry, device",Done
+P5.3-S1-T02,P5.3-S1,Human approval above threshold,Done
+P5.3-S1-T03,P5.3-S1,Protocol-neutral model,Done
+P5.3-S2-T01,P5.3-S2,Bind budgets to mandates,Done
+P5.3-S2-T02,P5.3-S2,Migrate first-version budgets,Done
+P5.4-S1-T01,P5.4-S1,Cryptographic inventory,Done
+P5.4-S1-T02,P5.4-S1,Hybrid signatures for receipts with validated libraries,Done
+P5.4-S1-T03,P5.4-S1,Measure size and latency,Done
+P5.5-S1-T01,P5.5-S1,Export redacted timeline,Done
+P5.5-S1-T02,P5.5-S1,Synthetic identities,Done
+P5.5-S1-T03,P5.5-S1,Controlled clock and order,Done
+P5.5-S1-T04,P5.5-S1,Review before joining suite,Done
+P5.6-S1-T01,P5.6-S1,Engage independent security review and penetration test (budget and book early),Done
+P5.6-S1-T02,P5.6-S1,Fix findings,Done
+P5.6-S1-T03,P5.6-S1,"API freeze, support and deprecation policy",Done
+P5.6-S1-T04,P5.6-S1,Release,Done
+P6.1-S1-T01,P6.1-S1,Server-created intent,Done
+P6.1-S1-T02,P6.1-S1,Platform attestation,Done
+P6.1-S1-T03,P6.1-S1,Certified terminal SDK adapters,Done
+P6.2-S1-T01,P6.2-S1,Chain and token allow-list,Done
+P6.2-S1-T02,P6.2-S1,Finality policy,Done
+P6.2-S1-T03,P6.2-S1,Reorganisation handling,Done
+P6.3-S1-T01,P6.3-S1,Allow-list with review dates,Done
+P6.3-S1-T02,P6.3-S1,Price and status feeds with staleness,Done
+P6.3-S1-T03,P6.3-S1,Automatic pause,Done
+P6.4-S1-T01,P6.4-S1,Adapter to a custody provider,Done
+P6.4-S1-T02,P6.4-S1,Request carries intent digest,Done
+P6.4-S1-T03,P6.4-S1,Policy before signing,Done
+P6.5-S1-T01,P6.5-S1,Gate per shipped extension,Done
+P6.5-S1-T02,P6.5-S1,Core conformance regression,Done

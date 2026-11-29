@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/PayVouch.AspNetCore/PayVouch.AspNetCore.csproj" />
+    <ProjectReference Include="../../src/PayVouch.Providers/PayVouch.Providers.csproj" />
+    <ProjectReference Include="../../src/PayVouch.Testing/PayVouch.Testing.csproj" />
+    <ProjectReference Include="../../src/PayVouch.Providers.Paystack/PayVouch.Providers.Paystack.csproj" />
+  </ItemGroup>
+</Project>

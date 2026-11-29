@@ -1,0 +1,12 @@
+id: C-016
+phase: 2
+title: Fuse stops a concurrent drain
+features:
+- IN-05
+given:
+- 'fuse total: 1000'
+when:
+- send 50 payouts of 100 concurrently
+expect:
+  max_released_total: 1000
+from_reference_demo: false

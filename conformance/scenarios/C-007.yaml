@@ -1,0 +1,13 @@
+id: C-007
+phase: 1
+title: Forged webhook changes nothing
+features:
+- PV-22
+given:
+- 'operation: unknown'
+when:
+- deliver success event with a wrong signature
+expect:
+  state: UNKNOWN
+  accepted_events: 0
+from_reference_demo: false

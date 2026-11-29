@@ -1,0 +1,43 @@
+name: publish-nuget
+
+# Publishes PayVouch .NET packages to NuGet.org via OIDC trusted publishing.
+# No API key or secret is used — authentication is the GitHub OIDC token,
+# matched against the NuGet.org trusted publishing policy:
+#   owner: sancy1 / repo: payvouch / workflow: publish-nuget.yml
+#
+# Trigger: push a tag like  dotnet-v0.1.0
+
+on:
+  push:
+    tags: ['dotnet-v*']
+
+permissions:
+  contents: read
+  id-token: write   # required for NuGet.org OIDC trusted publishing
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: languages/dotnet
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Test
+        run: dotnet test PayVouch.slnx --nologo
+
+      - name: Pack
+        run: dotnet pack PayVouch.slnx -c Release --nologo
+
+      - name: Login to NuGet.org via OIDC
+        uses: NuGet/login@v1
+        with:
+          user: sancy
+
+      - name: Push packages to NuGet.org
+        run: dotnet nuget push "src/*/bin/Release/*.nupkg" --source https://api.nuget.org/v3/index.json --skip-duplicate

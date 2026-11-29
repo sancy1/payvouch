@@ -1,0 +1,17 @@
+from,event,to,note
+CREATED,dispatch,IN_FLIGHT,attempt row committed first
+IN_FLIGHT,provider_requires_action,ACTION_REQUIRED,redirect or other customer step
+IN_FLIGHT,confirmed_success,SUCCEEDED,
+IN_FLIGHT,confirmed_rejection,REJECTED,
+IN_FLIGHT,timeout_or_unclear,UNKNOWN,never a failure
+IN_FLIGHT,proven_not_sent,NOT_EXECUTED,
+ACTION_REQUIRED,confirmed_success,SUCCEEDED,confirmed server-side
+ACTION_REQUIRED,confirmed_rejection,REJECTED,
+ACTION_REQUIRED,action_expired,UNKNOWN,expiry is not proof of non-payment
+UNKNOWN,confirmed_success,SUCCEEDED,
+UNKNOWN,confirmed_rejection,REJECTED,
+UNKNOWN,conclusive_absence,NOT_EXECUTED,only per verified profile
+REJECTED,late_success_evidence,QUARANTINED,conflict: open a case
+NOT_EXECUTED,late_success_evidence,QUARANTINED,conflict: open a case
+NOT_EXECUTED,permitted_retry,IN_FLIGHT,Phase 2 and later; consumes a permit
+REJECTED,permitted_retry,IN_FLIGHT,Phase 2 and later; permit plus PV-12 policy

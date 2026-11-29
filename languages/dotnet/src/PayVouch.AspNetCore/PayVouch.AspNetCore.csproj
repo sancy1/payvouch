@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>PayVouch ASP.NET Core integration: charge/status/webhook endpoints, Privy webhook receiver.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../PayVouch.Core/PayVouch.Core.csproj" />
+    <ProjectReference Include="../PayVouch.Storage.PostgreSql/PayVouch.Storage.PostgreSql.csproj" />
+    <ProjectReference Include="../PayVouch.Providers/PayVouch.Providers.csproj" />
+    <ProjectReference Include="../PayVouch.Providers.Privy/PayVouch.Providers.Privy.csproj" />
+  </ItemGroup>
+</Project>

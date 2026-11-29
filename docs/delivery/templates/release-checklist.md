@@ -1,0 +1,3 @@
+- [ ] Gate verdict recorded - [ ] All mandatory scenarios pass - [ ] SBOM, provenance, signed package
+- [ ] Changelog and migration notes - [ ] Limits stated (preview / single-tenant / not reviewed, as applicable)
+- [ ] Rollback or unlist steps tested - [ ] Security contact works

@@ -1,0 +1,14 @@
+id: C-013
+phase: 2
+title: Unknown payment keeps its hold
+features:
+- PV-15
+given:
+- 'hold: 500'
+- 'provider: lose_response'
+when:
+- send payment
+- advance clock 24h
+expect:
+  reserved: 500
+from_reference_demo: false

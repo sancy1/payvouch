@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "required": [
+    "provider",
+    "profile_version",
+    "safe_for_retry",
+    "safe_for_failover",
+    "facts"
+  ],
+  "properties": {
+    "safe_for_retry": {
+      "type": "boolean"
+    },
+    "facts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "value",
+          "status",
+          "evidence"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "unverified",
+              "documented",
+              "probed",
+              "documented_and_probed"
+            ]
+          },
+          "evidence": {
+            "type": "array"
+          }
+        }
+      }
+    }
+  }
+}

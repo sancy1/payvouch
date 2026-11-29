@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>PayVouch core: money, intents, operations, idempotency, ledger, custody contracts. Zero dependencies.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../../../specification/data/currencies.json" LogicalName="PayVouch.Core.currencies.json" />
+    <EmbeddedResource Include="../../../../specification/lifecycle-execution.csv" LogicalName="PayVouch.Core.lifecycle-execution.csv" />
+    <EmbeddedResource Include="../../../../specification/lifecycle-amount.csv" LogicalName="PayVouch.Core.lifecycle-amount.csv" />
+    <EmbeddedResource Include="../../../../specification/lifecycle-settlement.csv" LogicalName="PayVouch.Core.lifecycle-settlement.csv" />
+    <EmbeddedResource Include="../../../../specification/lifecycle-dispute.csv" LogicalName="PayVouch.Core.lifecycle-dispute.csv" />
+  </ItemGroup>
+</Project>

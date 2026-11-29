@@ -1,0 +1,80 @@
+provider: paystack
+profile_version: 1
+reviewed_by: null
+reviewed_on: null
+review_by: null
+safe_for_retry: false
+safe_for_failover: false
+facts:
+  initiate_idempotency:
+    value: 'No Idempotency-Key header in the published API/OpenAPI spec; transaction reference is a uniqueness constraint (duplicate rejected), not a documented idempotency key'
+    status: documented
+    evidence:
+    - https://raw.githubusercontent.com/PaystackHQ/openapi/main/dist/paystack.yaml (read 2026-11-28)
+    - https://paystack.com/docs/api/errors/transaction/ (read 2026-11-28)
+  concurrent_same_reference:
+    value: 'Sequential duplicate reference rejected: HTTP 400 code=duplicate_reference "Duplicate Transaction Reference" (probed 2026-11-29). Truly concurrent same-reference initialize NOT yet probed.'
+    status: probed
+    evidence:
+    - 'live sandbox probe 2026-11-29: second POST /transaction/initialize with same reference -> HTTP 400 {"code":"duplicate_reference"}'
+  status_query:
+    value: 'GET /transaction/verify/:reference returns data.status (success/failed/abandoned/...), amount, currency'
+    status: documented_and_probed
+    evidence:
+    - https://paystack.com/docs/api/transaction/ (read 2026-11-28)
+    - 'live sandbox probe 2026-11-29: initialize + verify roundtrip via PaystackAdapter'
+  not_found_conclusive:
+    value: 'Unknown reference returns HTTP 400 with code transaction_not_found (probed 2026-11-29). This identifies a missing reference only; it is NOT proof of non-execution.'
+    status: probed
+    evidence:
+    - 'live sandbox probe 2026-11-29: GET /transaction/verify/pvprobe-nonexistent-* -> HTTP 400 {"code":"transaction_not_found"}'
+  initialize_unpaid_status:
+    value: 'An initialized-but-unpaid transaction verifies as data.status=abandoned while the checkout may still be payable; adapter maps it to unknown, never rejected'
+    status: probed
+    evidence:
+    - 'live sandbox probe 2026-11-29: reference pvprobe-6c06772a7ff0 verified seconds after initialize -> status=abandoned, gateway_response="The transaction was not completed"'
+  status_consistency_delay:
+    value: unverified
+    status: unverified
+    evidence: []
+  webhook_signature:
+    value: HMAC SHA-512 of request body with the secret key, header x-paystack-signature
+    status: documented_and_probed
+    evidence:
+    - https://paystack.com/docs/payments/webhooks/ (read 2026-11-28)
+    - unit + roundtrip probe 2026-11-29 (algorithm verified)
+    - 'live delivery 2026-11-29: real charge.success webhook received via public tunnel, signature verified, stored, APPLIED'
+  webhook_delivery:
+    value: 'Paystack delivers charge.success to the dashboard-configured webhook URL; real delivery observed 2026-11-29 via trycloudflare tunnel (event charge.success:6811695387, APPLIED)'
+    status: probed
+    evidence:
+    - 'live delivery 2026-11-29: transaction 6811695387 for reference pv-82c97c50cdf966e59fa61eb46b648460 received ~seconds after test-card payment; resolved ACTION_REQUIRED -> SUCCEEDED via verify API'
+  webhook_signed_timestamp:
+    value: unverified
+    status: unverified
+    evidence: []
+  webhook_redelivery:
+    value: 'until HTTP 200; live: every 3 min for 4 tries then hourly for 72 h; test: hourly for 72 h'
+    status: documented
+    evidence:
+    - https://paystack.com/docs/payments/webhooks/ (read 2026-11-28)
+  transaction_reference_rules:
+    value: 'Charset: -, ., = and alphanumeric; unique per integration (duplicate reference rejected); verify via GET /transaction/verify/:reference'
+    status: documented
+    evidence:
+    - https://paystack.com/docs/api/transaction/ (read 2026-11-28)
+    - https://paystack.com/docs/api/errors/transaction/ (read 2026-11-28)
+  transfer_reference_rules:
+    value: 16-50 chars; lowercase letters, digits, underscore, dash; retry an unclear transfer with the
+      SAME reference
+    status: documented
+    evidence:
+    - https://paystack.com/docs/v2/raw/disbursements/transfers/single-transfers.md (read 2026-11-28)
+  refund:
+    value: unverified
+    status: unverified
+    evidence: []
+  rate_limits:
+    value: unverified
+    status: unverified
+    evidence: []

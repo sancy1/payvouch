@@ -1,0 +1,33 @@
+{
+  "status": "approved P0.4-S1",
+  "spec": "specification/intent.md",
+  "canonicalisation": "RFC 8785 (JCS), canonVersion 1; amounts as strings; UTF-8",
+  "digest": "lowercase hex SHA-256 of canonical bytes",
+  "digest_provenance": "computed independently by Python hashlib and PowerShell System.Security.Cryptography.SHA256 on 2026-11-28; values agree",
+  "vectors": [
+    {
+      "name": "minimal-ngn",
+      "canonicalJson": "{\"amount\":{\"amountMinor\":\"10000\",\"currency\":\"NGN\"},\"expiresAt\":null,\"intentId\":\"0199a3f2-7c1e-7b2a-9c4d-5e6f7a8b9c0d\",\"limits\":null,\"metadata\":{},\"methods\":[],\"payee\":{\"ref\":\"payee_001\"},\"payer\":{\"ref\":\"payer_001\"},\"purpose\":\"order-1001\",\"tenantId\":\"0199a3f2-7c1e-7b2a-9c4d-5e6f7a8b9c0e\",\"version\":1}",
+      "expectedDigest": "82f614557c8ada0d1b8282b75617b03eb1f84c87d148451c6e31169013fe8755"
+    },
+    {
+      "name": "full-usd-utf8",
+      "canonicalJson": "{\"amount\":{\"amountMinor\":\"2500\",\"currency\":\"USD\"},\"expiresAt\":\"2026-12-01T12:00:00Z\",\"intentId\":\"0199a3f2-7c1e-7b2a-9c4d-5e6f7a8b9c0f\",\"limits\":{\"maxCaptures\":1},\"metadata\":{\"note\":\"utf8-✓\",\"order\":\"A-1\"},\"methods\":[\"card\",\"bank_transfer\"],\"payee\":{\"ref\":\"payee_002\"},\"payer\":{\"ref\":\"payer_002\"},\"purpose\":\"invoice-77\",\"tenantId\":\"0199a3f2-7c1e-7b2a-9c4d-5e6f7a8b9c0e\",\"version\":2}",
+      "expectedDigest": "a2c5392cdcae21d4385bbced6c68822c520c2261fb65384d7cbf61e5b69fa674"
+    },
+    {
+      "name": "boundary-max-jpy",
+      "canonicalJson": "{\"amount\":{\"amountMinor\":\"9223372036854775807\",\"currency\":\"JPY\"},\"expiresAt\":null,\"intentId\":\"0199a3f2-7c1e-7b2a-9c4d-5e6f7a8b9c10\",\"limits\":null,\"metadata\":{},\"methods\":[\"bank_transfer\"],\"payee\":{\"ref\":\"payee_003\"},\"payer\":{\"ref\":\"payer_003\"},\"purpose\":\"boundary-max\",\"tenantId\":\"0199a3f2-7c1e-7b2a-9c4d-5e6f7a8b9c0e\",\"version\":1}",
+      "expectedDigest": "acd08f247339bc75bc92872acbeaebc70590845ea256705c5687dae3ea59a25d"
+    }
+  ],
+  "mutations": [
+    {
+      "name": "amount-changed-10000-to-10001",
+      "base": "minimal-ngn",
+      "change": "amount.amountMinor 10000 -> 10001",
+      "expectedDigest": "a1c764de9ea14358d28aa7bc2942c98d2d9603769cdd6e815e23831d2040d062",
+      "note": "any critical-field change must produce a different digest and a new version"
+    }
+  ]
+}

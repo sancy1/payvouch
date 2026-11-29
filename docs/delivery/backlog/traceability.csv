@@ -1,0 +1,63 @@
+feature_id,name,sprints,test_ids,feature_done_when
+PV-01,Money and Currency,P0.4-S1 P1.3-S1,T-P0.4-S1-U T-P1.3-S1-U T-P1.3-S1-I T-P1.3-S1-S,Property tests show that parts always sum to the whole; no public method accepts a floating-point number.
+PV-02,Payment Intent Contract,P0.4-S1 P1.3-S2,T-P0.4-S1-U T-P1.3-S2-U T-P1.3-S2-I T-P1.3-S2-S,The same input gives the same published digest in every released language.
+PV-03,Universal Payment Operation Identity (UPOI),P0.4-S1 P1.3-S3,T-P0.4-S1-U T-P1.3-S3-U T-P1.3-S3-I T-P1.3-S3-S,Any provider or bank reference resolves to exactly one operation.
+PV-04,Durable Idempotency and Duplicate Prevention,P0.4-S1 P1.2-S2 P1.5-S1,T-P0.4-S1-U T-P1.2-S2-U T-P1.2-S2-I T-P1.2-S2-S T-P1.5-S1-U T-P1.5-S1-I T-P1.5-S1-S,100 simultaneous identical requests produce one provider call.
+PV-05,Payment Lifecycle State Machine,P0.4-S2 P1.4-S1,T-P0.4-S2-U T-P1.4-S1-U T-P1.4-S1-I T-P1.4-S1-S,A generated test tries every state and event pair; only listed transitions succeed.
+PV-06,Typed Outcomes and Outcome Resolver,P0.4-S2 P1.5-S2 P1.5-S3,T-P0.4-S2-U T-P1.5-S2-U T-P1.5-S2-I T-P1.5-S2-S T-P1.5-S3-U T-P1.5-S3-I T-P1.5-S3-S,A lost response after provider acceptance ends as Succeeded with exactly one charge.
+PV-07,Concurrency and Double-Spend Protection,P1.5-S2 P1.5-S4 P2.5-S1,T-P1.5-S2-U T-P1.5-S2-I T-P1.5-S2-S T-P1.5-S4-U T-P1.5-S4-I T-P1.5-S4-S T-P2.5-S1-U T-P2.5-S1-I T-P2.5-S1-S,Concurrent withdrawal and refund tests never break a limit on a real database.
+PV-08,Crash Recovery and Continuity,P1.5-S4,T-P1.5-S4-U T-P1.5-S4-I T-P1.5-S4-S,Killing the process at every step of the flow never yields a second charge.
+PV-09,Transactional Outbox and Inbox,P1.6-S3 P2.3-S1,T-P1.6-S3-U T-P1.6-S3-I T-P1.6-S3-S T-P2.3-S1-U T-P2.3-S1-I T-P2.3-S1-S,Broker outages and relay restarts lose no events; duplicates cause no second effect.
+PV-10,Saga Orchestration and Compensation,P3.4-S1,T-P3.4-S1-U T-P3.4-S1-I T-P3.4-S1-S,Failure injected at each step ends balanced or parked for a human.
+PV-11,Payment-Safe Resilience Pipeline,P1.5-S2 P2.3-S2,T-P1.5-S2-U T-P1.5-S2-I T-P1.5-S2-S T-P2.3-S2-U T-P2.3-S2-I T-P2.3-S2-S,"Provider brownout tests show bounded queues, no retry storm and no duplicate write."
+PV-12,Decline Recovery and Retry Budgets,P2.3-S3,T-P2.3-S3-U T-P2.3-S3-I T-P2.3-S3-S,Budgets stop retries at the limit and every decision has an audit entry.
+PV-53,Recurring Billing and Dunning,P5.2-S1,T-P5.2-S1-U T-P5.2-S1-I T-P5.2-S1-S,"A simulated year bills each period exactly once, including job reruns."
+PV-54,Developer Facade and Framework Integrations,P1.6-S4,T-P1.6-S4-U T-P1.6-S4-I T-P1.6-S4-S,A sample shop integrates in under fifty lines of application code.
+PV-13,Double-Entry Append-Only Ledger,P0.4-S3 P2.4-S1,T-P2.4-S1-U T-P2.4-S1-I T-P2.4-S1-S,Replay from zero reproduces every balance; unbalanced or duplicate posting is impossible.
+PV-14,Financial Invariant Engine,P2.7-S1,T-P2.7-S1-U T-P2.7-S1-I T-P2.7-S1-S,Deliberately corrupted fixtures are all detected; mutation tests cover each rule.
+PV-15,Balances and Holds,P2.5-S1,T-P2.5-S1-U T-P2.5-S1-I T-P2.5-S1-S,Available plus reserved always reconciles with the journal.
+PV-16,"Refunds, Reversals and Disputes",P2.6-S1,T-P2.6-S1-U T-P2.6-S1-I T-P2.6-S1-S,Concurrent refunds never exceed the captured total.
+PV-17,"Foreign Exchange, Fees and Quotes",P4.1-S1,T-P4.1-S1-U T-P4.1-S1-I T-P4.1-S1-S,Stale and expired quotes are refused; rounding matches published vectors.
+PV-18,Reconciliation,P2.8-S1,T-P2.8-S1-U T-P2.8-S1-I T-P2.8-S1-S,Seeded mismatches are all detected and classified; a sample month closes.
+PV-19,Settlement and Finality Model,P4.1-S2,T-P4.1-S2-U T-P4.1-S2-I T-P4.1-S2-S,Every shipped adapter has a reviewed finality profile and tests for reversals.
+PV-20,Provider Adapters and Capability Model,P0.2-S1 P0.2-S2 P0.4-S2 P1.4-S2 P1.6-S2 P2.6-S1 P3.3-S2,T-P0.2-S1-I T-P0.2-S2-I T-P0.4-S2-U T-P1.4-S2-U T-P1.4-S2-I T-P1.4-S2-S T-P1.6-S2-U T-P1.6-S2-I T-P1.6-S2-S T-P2.6-S1-U T-P2.6-S1-I T-P2.6-S1-S T-P3.3-S2-U T-P3.3-S2-I T-P3.3-S2-S,Every adapter passes the shared contract suite against the fake and a sandbox.
+PV-21,Safe Routing and Failover,P3.3-S3,T-P3.3-S3-U T-P3.3-S3-I T-P3.3-S3-S,No scenario in the failure laboratory yields two successful charges.
+PV-22,Secure Webhook Inbox,P0.4-S2 P1.6-S1,T-P0.4-S2-U T-P1.6-S1-U T-P1.6-S1-I T-P1.6-S1-S,"Forged, replayed, truncated, reordered and duplicate deliveries leave state correct."
+PV-23,Payment Method Families,P3.4-S3,T-P3.4-S3-U T-P3.4-S3-I T-P3.4-S3-S,"Each family has delayed, abandoned, wrong-amount and returned-payment tests."
+PV-24,Customer-Action Orchestration,P1.6-S2 P3.4-S2,T-P1.6-S2-U T-P1.6-S2-I T-P1.6-S2-S T-P3.4-S2-U T-P3.4-S2-I T-P3.4-S2-S,Forged return parameters have no effect; abandonment and timeout end correctly.
+PV-25,ISO 20022 and Cross-Border Data,P4.1-S3,T-P4.1-S3-U T-P4.1-S3-I T-P4.1-S3-S,Messages validate against schemas and profile rules; round trips preserve data.
+PV-26,Mobile and Terminal Integration,P6.1-S1,T-P6.1-S1-U T-P6.1-S1-I T-P6.1-S1-S,"A modified client cannot change amount, payee or outcome."
+PV-27,Strong Authentication Orchestration,P3.5-S2,T-P3.5-S2-U T-P3.5-S2-I T-P3.5-S2-S,Step-up rules are testable; a failed challenge never reaches the provider.
+PV-28,Transaction-Bound Authorisation,P3.5-S1,T-P3.5-S1-U T-P3.5-S1-I T-P3.5-S1-S,Changing any bound field invalidates the approval.
+PV-29,Tenant Isolation and Permissions,P3.1-S1,T-P3.1-S1-U T-P3.1-S1-I T-P3.1-S1-S,Automated cross-tenant tests cover every endpoint and store method.
+PV-30,Multi-Party Approval,P3.5-S3,T-P3.5-S3-U T-P3.5-S3-I T-P3.5-S3-S,"Execution is impossible with too few, repeated or expired approvals."
+PV-31,"Delegated, Agent and Device Mandates",P5.3-S1,T-P5.3-S1-U T-P5.3-S1-I T-P5.3-S1-S,"No sequence of requests, concurrent or not, exceeds a mandate; revocation is immediate."
+PV-32,Device Binding and Safe Account Recovery,P3.5-S4,T-P3.5-S4-U T-P3.5-S4-I T-P3.5-S4-S,Takeover scenarios cannot move more than the post-recovery limit.
+PV-33,Sensitive Data Types and Redaction,P1.1-S2,T-P1.1-S2-U T-P1.1-S2-I T-P1.1-S2-S,A test that logs every public type finds no secret in the output.
+PV-34,Tokenisation and Payment Method References,P3.2-S2,T-P3.2-S2-U T-P3.2-S2-I T-P3.2-S2-S,Using a token with an incompatible provider fails clearly.
+PV-35,"Crypto Providers, Keys and HSM/KMS",P3.2-S1,T-P3.2-S1-U T-P3.2-S1-I T-P3.2-S1-S,Rotation and revocation tests pass with a software provider and a PKCS#11 provider.
+PV-36,Post-Quantum Readiness,P5.4-S1,T-P5.4-S1-U T-P5.4-S1-I T-P5.4-S1-S,Both signatures are required to verify; size and latency are measured and published.
+PV-37,"Secure Transport, Message Signing and Trusted Time",P1.6-S1 P2.8-S2,T-P1.6-S1-U T-P1.6-S1-I T-P1.6-S1-S T-P2.8-S2-U T-P2.8-S2-I T-P2.8-S2-S,"Replay, alteration and skew tests are rejected."
+PV-38,API and Checkout Hardening,P3.6-S1,T-P3.6-S1-U T-P3.6-S1-I T-P3.6-S1-S,An automated attack suite runs against the sample shop on each release.
+PV-39,Secrets and Workload Identity,P1.1-S2,T-P1.1-S2-U T-P1.1-S2-I T-P1.1-S2-S,Rotation happens with no restart or failed payment.
+PV-40,Risk Decision Engine,P4.2-S2,T-P4.2-S2-U T-P4.2-S2-I T-P4.2-S2-S,Every decision can be reproduced from stored inputs and rule version.
+PV-41,Payee Verification and Protection,P4.2-S3,T-P4.2-S3-U T-P4.2-S3-I T-P4.2-S3-S,A mismatch cannot be silently bypassed; the payer's choice is recorded.
+PV-42,"Screening, KYC and Monitoring Adapters",P4.2-S4,T-P4.2-S4-U T-P4.2-S4-I T-P4.2-S4-S,No outbound payment proceeds while a required check is pending.
+PV-43,Policy-as-Code and Jurisdiction Profiles,P4.2-S1,T-P4.2-S1-U T-P4.2-S1-I T-P4.2-S1-S,Policy changes are tested and rolled back without code release.
+PV-44,"Fraud Cases, Disputes and Regulatory Export",P4.5-S1,T-P4.5-S1-U T-P4.5-S1-I T-P4.5-S1-S,A complete case file is produced for any operation in one command.
+PV-45,Payment Observability,P1.6-S3 P2.8-S3,T-P1.6-S3-U T-P1.6-S3-I T-P1.6-S3-S T-P2.8-S3-U T-P2.8-S3-I T-P2.8-S3-S,One query shows the full timeline of a payment.
+PV-46,Tamper-Evident Evidence Log,P0.4-S3 P1.6-S3 P2.1-S1,T-P1.6-S3-U T-P1.6-S3-I T-P1.6-S3-S T-P2.1-S1-U T-P2.1-S1-I T-P2.1-S1-S,"Editing, deleting or reordering any entry is detected."
+PV-47,Conformance Suite and Payment Failure Laboratory,P1.2-S1 P1.7-S1 P2.10-S1 P3.7-S1 P4.6-S1 P5.6-S1 P6.5-S1,T-P1.2-S1-U T-P1.2-S1-I T-P1.2-S1-S T-P1.7-S1-U T-P1.7-S1-I T-P1.7-S1-S T-P2.10-S1-U T-P2.10-S1-I T-P2.10-S1-S T-P3.7-S1-U T-P3.7-S1-I T-P3.7-S1-S T-P4.6-S1-U T-P4.6-S1-I T-P4.6-S1-S T-P5.6-S1-U T-P5.6-S1-I T-P5.6-S1-S T-P6.5-S1-U T-P6.5-S1-I T-P6.5-S1-S,No release passes unless every released language passes every mandatory scenario for its phase.
+PV-48,Secure Development and Signed Releases,P1.1-S1 P1.7-S1 P2.10-S1 P3.7-S1 P4.6-S1 P5.6-S1 P6.5-S1,T-P1.1-S1-U T-P1.1-S1-I T-P1.1-S1-S T-P1.7-S1-U T-P1.7-S1-I T-P1.7-S1-S T-P2.10-S1-U T-P2.10-S1-I T-P2.10-S1-S T-P3.7-S1-U T-P3.7-S1-I T-P3.7-S1-S T-P4.6-S1-U T-P4.6-S1-I T-P4.6-S1-S T-P5.6-S1-U T-P5.6-S1-I T-P5.6-S1-S T-P6.5-S1-U T-P6.5-S1-I T-P6.5-S1-S,Users can verify what built each package and what is inside it.
+PV-49,"Deployment, Database and Recovery Blueprints",P5.1-S1,T-P5.1-S1-I T-P5.1-S1-S,A documented restore drill passes on the reference deployment.
+PV-50,On-Chain Payment Verification and Finality,P6.2-S1,T-P6.2-S1-U T-P6.2-S1-I T-P6.2-S1-S,Reorganisation and look-alike token tests are rejected correctly.
+PV-51,Custody and Threshold Signing Adapter,P6.4-S1,T-P6.4-S1-U T-P6.4-S1-I T-P6.4-S1-S,No signature request is possible without satisfied policy.
+PV-52,Stablecoin Risk Policy,P6.3-S1,T-P6.3-S1-U T-P6.3-S1-I T-P6.3-S1-S,Depeg and stale-feed scenarios pause acceptance.
+IN-01,Execution Permit (Proof of Non-Execution),P0.4-S3 P2.2-S1,T-P2.2-S1-U T-P2.2-S1-I T-P2.2-S1-S,No code path reaches an adapter for a second attempt without a valid permit.
+IN-02,Provider Behaviour Contract and Drift Sentinel,P0.2-S3 P3.3-S1,T-P0.2-S3-U T-P3.3-S1-U T-P3.3-S1-I T-P3.3-S1-S,Changing a fake provider's behaviour is detected and tightens policy.
+IN-03,Portable Payment Evidence Receipt,P4.4-S1,T-P4.4-S1-U T-P4.4-S1-I T-P4.4-S1-S,A receipt made in one released language verifies in every other released language; any edit fails.
+IN-04,Intent-to-Settlement Conformance Check,P4.4-S2,T-P4.4-S2-U T-P4.4-S2-I T-P4.4-S2-S,Injected changes at each stage are caught.
+IN-05,Money-Flow Fuse,P2.9-S1 P4.3-S1,T-P2.9-S1-U T-P2.9-S1-I T-P2.9-S1-S T-P4.3-S1-U T-P4.3-S1-I T-P4.3-S1-S,Concurrent drain simulations stop at the configured bound.
+IN-06,Uncertainty-Aware Spending Budget,P2.9-S2 P5.3-S2,T-P2.9-S2-U T-P2.9-S2-I T-P2.9-S2-S T-P5.3-S2-U T-P5.3-S2-I T-P5.3-S2-S,Under injected timeouts the sum of real payments never exceeds the budget.
+IN-07,Shadow Auditor Adoption Mode,P3.6-S2,T-P3.6-S2-U T-P3.6-S2-I T-P3.6-S2-S,Observation adds no behaviour change and detects every seeded defect in the sample app.
+IN-08,Incident-to-Test Replay,P5.5-S1,T-P5.5-S1-U T-P5.5-S1-I T-P5.5-S1-S,A replayed incident fails before the fix and passes after it.

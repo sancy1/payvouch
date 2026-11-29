@@ -1,0 +1,15 @@
+id: C-005
+phase: 1
+title: Conclusive not-found records NotExecuted and retries nothing
+features:
+- PV-06
+given:
+- 'provider: lose_response'
+- 'query: not_found_conclusive'
+when:
+- send request
+- run resolver
+expect:
+  final: NOT_EXECUTED
+  provider_calls: 1
+from_reference_demo: true

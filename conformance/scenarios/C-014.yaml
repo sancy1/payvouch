@@ -1,0 +1,15 @@
+id: C-014
+phase: 2
+title: Unverified profile grants no permit
+features:
+- IN-01
+- IN-02
+given:
+- 'profile: not_found unverified'
+- 'query: not_found'
+when:
+- request retry
+expect:
+  permits: 0
+  state: UNKNOWN
+from_reference_demo: false

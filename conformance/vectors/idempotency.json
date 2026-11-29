@@ -1,0 +1,26 @@
+{
+  "status": "approved P0.4-S1",
+  "spec": "specification/idempotency.md",
+  "fingerprint": "lowercase hex SHA-256 of canonical request bytes (JCS rules)",
+  "digest_provenance": "computed independently by Python hashlib and PowerShell System.Security.Cryptography.SHA256 on 2026-11-28; values agree",
+  "vectors": [
+    {
+      "name": "same-key-same-content",
+      "canonicalJson": "{\"amount\":{\"amountMinor\":\"10000\",\"currency\":\"NGN\"},\"idemKey\":\"order-1001\",\"op\":\"charge\",\"tenantId\":\"t1\"}",
+      "expectedFingerprint": "5cfe08ac42faa8797a0cd30c515b6ee1dacbeb81e222e1f7ccedc782743f705f",
+      "expect": "replay or 409 in-progress; never a second operation"
+    },
+    {
+      "name": "same-key-different-amount",
+      "canonicalJson": "{\"amount\":{\"amountMinor\":\"10001\",\"currency\":\"NGN\"},\"idemKey\":\"order-1001\",\"op\":\"charge\",\"tenantId\":\"t1\"}",
+      "expectedFingerprint": "374fba4be48569e90f900bc0340814e16a72989abaa13403f50f9adac5b829c8",
+      "expect": "422 idempotency_mismatch (fingerprint differs from vector 1)"
+    },
+    {
+      "name": "same-key-different-tenant",
+      "canonicalJson": "{\"amount\":{\"amountMinor\":\"10000\",\"currency\":\"NGN\"},\"idemKey\":\"order-1001\",\"op\":\"charge\",\"tenantId\":\"t2\"}",
+      "expectedFingerprint": "d99f829fc876ed19c54785360a55d1cd9409a0dec9b6b0866e96fe291d423d0b",
+      "expect": "different scope: allowed; tenant is part of the key"
+    }
+  ]
+}
