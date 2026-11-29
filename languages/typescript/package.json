@@ -15,7 +15,7 @@
                     "docs":  "typedoc"
                 },
     "devDependencies":  {
-                            "typescript":  "~5.9.3",
+                            "typescript":  "~7.0.2",
                             "@types/node":  "^22.10.0",
                             "typedoc":  "^0.28.0"
                         }
