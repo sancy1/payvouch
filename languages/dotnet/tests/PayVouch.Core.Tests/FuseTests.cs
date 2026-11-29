@@ -1,4 +1,4 @@
-﻿using Npgsql;
+using Npgsql;
 using PayVouch.Core.Storage;
 using PayVouch.Storage.PostgreSql;
 using Xunit;
@@ -40,7 +40,7 @@ public class FuseTests : IAsyncLifetime
 
         Assert.True(await store.TryReserveAsync(tenant, "paystack", "OUTBOUND", 500, limits));
         Assert.True(await store.TryReserveAsync(tenant, "paystack", "OUTBOUND", 500, limits));
-        // Third would exceed total limit (1500 > 1000) â†’ trips.
+        // Third would exceed total limit (1500 > 1000) → trips.
         Assert.False(await store.TryReserveAsync(tenant, "paystack", "OUTBOUND", 100, limits));
         Assert.Equal("TRIPPED", await store.GetStateAsync(tenant, "paystack", "OUTBOUND"));
     }

@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using Npgsql;
 using PayVouch.Core.Intents;
 using PayVouch.Storage.PostgreSql;
@@ -36,7 +36,7 @@ public class IntentTests : IAsyncLifetime
                 MoneyAmount.Of(2500, "USD"), "payer_002", "payee_002", "invoice-77",
                 ["card", "bank_transfer"], new DateTimeOffset(2026, 12, 1, 12, 0, 0, TimeSpan.Zero),
                 new IntentLimits(1),
-                new Dictionary<string, JsonElement> { ["note"] = Meta("\"utf8-âœ“\""), ["order"] = Meta("\"A-1\"") }),
+                new Dictionary<string, JsonElement> { ["note"] = Meta("\"utf8-✓\""), ["order"] = Meta("\"A-1\"") }),
             "boundary-max-jpy" => new PaymentIntent(
                 Guid.Parse("0199a3f2-7c1e-7b2a-9c4d-5e6f7a8b9c10"), 1, tenant,
                 MoneyAmount.Of(long.MaxValue, "JPY"), "payer_003", "payee_003", "boundary-max",

@@ -1,4 +1,4 @@
-﻿using System.Security.Cryptography;
+using System.Security.Cryptography;
 using System.Text.Json;
 using Xunit;
 
@@ -8,7 +8,7 @@ namespace PayVouch.Core.Tests;
 /// PV-36: official NIST ACVP ML-DSA sigVer vectors (FIPS 204).
 /// Source: github.com/usnistgov/ACVP-Server gen-val/json-files/ML-DSA-sigVer-FIPS204
 /// Downloaded 2026-11-29 to conformance/nist-vectors/.
-/// Group tgId=3 is ML-DSA-65, external interface, pure (hashAlg=none) â€” verified via MLDsa.VerifyData
+/// Group tgId=3 is ML-DSA-65, external interface, pure (hashAlg=none) — verified via MLDsa.VerifyData
 /// with the vector's context (the BCL exposes context as the third parameter).
 /// </summary>
 public class PqNistVectorTests

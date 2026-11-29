@@ -1,10 +1,10 @@
-﻿using PayVouch.Conformance;
+using PayVouch.Conformance;
 using PayVouch.Testing;
 using Xunit;
 
 namespace PayVouch.Core.Tests;
 
-/// <summary>The public conformance suite must pass against the reference fake adapter â€”
+/// <summary>The public conformance suite must pass against the reference fake adapter —
 /// proving third parties can run the same checks against their own adapters.</summary>
 public class ConformanceSuiteTests
 {

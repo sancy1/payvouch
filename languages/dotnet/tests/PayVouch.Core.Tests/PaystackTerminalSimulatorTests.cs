@@ -1,4 +1,4 @@
-﻿using PayVouch.Providers.Paystack;
+using PayVouch.Providers.Paystack;
 using PayVouch.Testing;
 using Xunit;
 
@@ -6,7 +6,7 @@ namespace PayVouch.Core.Tests;
 
 /// <summary>
 /// End-to-end terminal flow tests: real PaystackTerminalClient against PaystackTerminalSimulator.
-/// No hardware, no network â€” proves the full push-payment-request flow works.
+/// No hardware, no network — proves the full push-payment-request flow works.
 /// </summary>
 public class PaystackTerminalSimulatorTests : IDisposable
 {

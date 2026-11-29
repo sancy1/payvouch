@@ -1,4 +1,4 @@
-﻿using Npgsql;
+using Npgsql;
 using PayVouch.Core.Storage;
 using PayVouch.Storage.PostgreSql;
 using Xunit;
@@ -83,7 +83,7 @@ public class BudgetTests : IAsyncLifetime
         var reservationId = await store.ReserveAsync(tenant, budgetId, opId, 1000);
         Assert.NotNull(reservationId);
 
-        // Timeout â†’ UNKNOWN. Still consumes the limit.
+        // Timeout → UNKNOWN. Still consumes the limit.
         await store.MarkUnknownAsync(tenant, reservationId!.Value);
         Assert.Equal(0, await store.GetRemainingAsync(tenant, budgetId));
 
