@@ -52,8 +52,9 @@ jobs:
 
       - name: Login to NuGet.org via OIDC
         uses: NuGet/login@v1
+        id: login
         with:
           user: sancy
 
       - name: Push packages to NuGet.org
-        run: dotnet nuget push "src/*/bin/Release/*.nupkg" --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push "src/*/bin/Release/*.nupkg" --source https://api.nuget.org/v3/index.json --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --skip-duplicate
