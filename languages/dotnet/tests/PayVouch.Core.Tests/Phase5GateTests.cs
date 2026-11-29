@@ -46,11 +46,18 @@ public class Phase5GateTests
         Assert.Single(replay.Events);
     }
 
+    private static string RepoPath(params string[] parts)
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !Directory.Exists(Path.Combine(dir.FullName, "docs", "delivery"))) dir = dir.Parent;
+        return Path.Combine(new[] { dir!.FullName }.Concat(parts).ToArray());
+    }
+
     [Fact]
     public void Install_1_0_cleanly_smoke()
     {
         // Verify release artifacts exist.
-        var release = System.IO.File.Exists(@"c:\Users\HP\Desktop\payvouch\docs\delivery\release\P5.6-S1.md");
+        var release = File.Exists(RepoPath("docs", "delivery", "release", "P5.6-S1.md"));
         Assert.True(release);
     }
 }

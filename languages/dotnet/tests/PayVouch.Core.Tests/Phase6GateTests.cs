@@ -43,11 +43,18 @@ public class Phase6GateTests
         Assert.False(CustodyAdapter.PolicySatisfied(request.IntentDigest, "digest-2", true)); // policy gate
     }
 
+    private static string RepoPath(params string[] parts)
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !Directory.Exists(Path.Combine(dir.FullName, "docs", "delivery"))) dir = dir.Parent;
+        return Path.Combine(new[] { dir!.FullName }.Concat(parts).ToArray());
+    }
+
     [Fact]
     public void Install_with_and_without_extension_smoke()
     {
         // Verify gate document exists.
-        var gate = System.IO.File.Exists(@"c:\Users\HP\Desktop\payvouch\docs\delivery\gates\P6-gate.md");
+        var gate = File.Exists(RepoPath("docs", "delivery", "gates", "P6-gate.md"));
         Assert.True(gate);
     }
 }

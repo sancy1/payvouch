@@ -26,7 +26,7 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     env:
-      PAYVOUCH_TEST_DB: Host=localhost;Port=5432;Username=payvouch;Password=ci-only
+      PAYVOUCH_TEST_DB: Host=localhost;Port=5432;Username=payvouch;Password=ci-only;Maximum Pool Size=20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v5

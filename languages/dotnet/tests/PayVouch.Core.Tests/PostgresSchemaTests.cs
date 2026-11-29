@@ -33,7 +33,7 @@ public class PostgresSchemaTests : IAsyncLifetime
 {
     private static string TestDbHost =>
         Environment.GetEnvironmentVariable("PAYVOUCH_TEST_DB")
-        ?? "Host=localhost;Port=5433;Username=payvouch;Password=local-dev-only";
+        ?? "Host=localhost;Port=5433;Username=payvouch;Password=local-dev-only;Maximum Pool Size=20";
 
     private const string TestDatabase = "payvouch_test";
     private const string MigrateDatabase = "payvouch_migrate_test";
