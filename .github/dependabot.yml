@@ -12,6 +12,10 @@ updates:
   - package-ecosystem: npm
     directory: /languages/typescript
     schedule: { interval: weekly }
+    ignore:
+      # typedoc 0.28 supports TypeScript up to 6.x; TS 7.x breaks npm install (ERESOLVE)
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: gomod
     directory: /languages/go
     schedule: { interval: weekly }
