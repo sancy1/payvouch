@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using Npgsql;
 using PayVouch.Core.Operations;
 using PayVouch.Core.Storage;
@@ -25,7 +25,7 @@ public class OperationIdentityTests : IAsyncLifetime
     {
         var host = Environment.GetEnvironmentVariable("PAYVOUCH_TEST_DB")
             ?? "Host=localhost;Port=5433;Username=payvouch;Password=local-dev-only";
-        return $"{host};Database=payvouch_test;Maximum Pool Size=250";
+        return $"{host};Database=payvouch_test;Maximum Pool Size=10";
     }
 
     [Fact]

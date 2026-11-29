@@ -1,10 +1,10 @@
-using System.Text;
+﻿using System.Text;
 using PayVouch.Core.Pq;
 using Xunit;
 
 namespace PayVouch.Core.Tests;
 
-/// <summary>T-P5.4-S1-U/I/S: post-quantum readiness — real ML-DSA-65 hybrid signatures (PV-36).</summary>
+/// <summary>T-P5.4-S1-U/I/S: post-quantum readiness â€” real ML-DSA-65 hybrid signatures (PV-36).</summary>
 public class PqReadinessTests
 {
     private static byte[] Data(string s) => Encoding.UTF8.GetBytes(s);

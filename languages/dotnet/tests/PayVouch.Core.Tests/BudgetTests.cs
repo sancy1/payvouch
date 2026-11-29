@@ -1,4 +1,4 @@
-using Npgsql;
+﻿using Npgsql;
 using PayVouch.Core.Storage;
 using PayVouch.Storage.PostgreSql;
 using Xunit;
@@ -15,7 +15,7 @@ public class BudgetTests : IAsyncLifetime
     {
         var host = Environment.GetEnvironmentVariable("PAYVOUCH_TEST_DB")
             ?? "Host=localhost;Port=5433;Username=payvouch;Password=local-dev-only";
-        return $"{host};Database=payvouch_test;Maximum Pool Size=250";
+        return $"{host};Database=payvouch_test;Maximum Pool Size=10";
     }
 
     private static async Task<(TenantContext Tenant, Guid BudgetId)> SeedBudgetAsync(long limit = 1000)
@@ -83,7 +83,7 @@ public class BudgetTests : IAsyncLifetime
         var reservationId = await store.ReserveAsync(tenant, budgetId, opId, 1000);
         Assert.NotNull(reservationId);
 
-        // Timeout → UNKNOWN. Still consumes the limit.
+        // Timeout â†’ UNKNOWN. Still consumes the limit.
         await store.MarkUnknownAsync(tenant, reservationId!.Value);
         Assert.Equal(0, await store.GetRemainingAsync(tenant, budgetId));
 

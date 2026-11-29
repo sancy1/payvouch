@@ -1,4 +1,4 @@
-using PayVouch.Providers;
+﻿using PayVouch.Providers;
 using Xunit;
 
 namespace PayVouch.Core.Tests;

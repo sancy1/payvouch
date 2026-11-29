@@ -1,4 +1,4 @@
-using Npgsql;
+﻿using Npgsql;
 using PayVouch.Core.Ledger;
 using PayVouch.Core.Permits;
 using PayVouch.Core.Storage;
@@ -19,7 +19,7 @@ public class Phase2GateTests : IAsyncLifetime
     {
         var host = Environment.GetEnvironmentVariable("PAYVOUCH_TEST_DB")
             ?? "Host=localhost;Port=5433;Username=payvouch;Password=local-dev-only";
-        return $"{host};Database=payvouch_test;Maximum Pool Size=250";
+        return $"{host};Database=payvouch_test;Maximum Pool Size=10";
     }
 
     private static string ScenariosDir()

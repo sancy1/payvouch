@@ -1,4 +1,4 @@
-using PayVouch.Core.Intents;
+﻿using PayVouch.Core.Intents;
 using MoneyAmount = PayVouch.Core.Money.Money;
 using Xunit;
 

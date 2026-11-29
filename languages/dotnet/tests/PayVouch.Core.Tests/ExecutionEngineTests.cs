@@ -1,4 +1,4 @@
-using System.Reflection;
+﻿using System.Reflection;
 using Npgsql;
 using PayVouch.Core.Execution;
 using PayVouch.Core.Providers;
@@ -20,7 +20,7 @@ public class ExecutionEngineTests : IAsyncLifetime
     {
         var host = Environment.GetEnvironmentVariable("PAYVOUCH_TEST_DB")
             ?? "Host=localhost;Port=5433;Username=payvouch;Password=local-dev-only";
-        return $"{host};Database=payvouch_test;Maximum Pool Size=250";
+        return $"{host};Database=payvouch_test;Maximum Pool Size=10";
     }
 
     private static async Task<(Guid TenantId, Guid OperationId, Guid IntentId)> SeedOperationAsync()

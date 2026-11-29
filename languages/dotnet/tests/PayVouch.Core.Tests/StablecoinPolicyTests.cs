@@ -1,4 +1,4 @@
-using PayVouch.Core.Stablecoin;
+﻿using PayVouch.Core.Stablecoin;
 using Xunit;
 
 namespace PayVouch.Core.Tests;

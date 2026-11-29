@@ -1,4 +1,4 @@
-using Npgsql;
+﻿using Npgsql;
 using PayVouch.Core.Storage;
 using PayVouch.Storage.PostgreSql;
 using Xunit;
@@ -15,7 +15,7 @@ public class InvariantTests : IAsyncLifetime
     {
         var host = Environment.GetEnvironmentVariable("PAYVOUCH_TEST_DB")
             ?? "Host=localhost;Port=5433;Username=payvouch;Password=local-dev-only";
-        return $"{host};Database=payvouch_test;Maximum Pool Size=250";
+        return $"{host};Database=payvouch_test;Maximum Pool Size=10";
     }
 
     private static async Task<(TenantContext Tenant, Guid OperationId)> SeedCapturedAsync(long amount = 1000)

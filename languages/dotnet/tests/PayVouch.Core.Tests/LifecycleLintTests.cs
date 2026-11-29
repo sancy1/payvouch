@@ -1,8 +1,8 @@
-using Xunit;
+﻿using Xunit;
 
 namespace PayVouch.Core.Tests;
 
-/// <summary>T-P0.4-S2-U: state table lint — no unreachable or contradictory rows.</summary>
+/// <summary>T-P0.4-S2-U: state table lint â€” no unreachable or contradictory rows.</summary>
 public class LifecycleLintTests
 {
     private static string Root()
@@ -64,7 +64,7 @@ public class LifecycleLintTests
     public void No_transition_turns_unknown_into_failure_without_evidence(string file)
     {
         // Execution dimension rule: UNKNOWN may only leave via confirmed_success,
-        // confirmed_rejection or conclusive_absence — never via a bare failure event.
+        // confirmed_rejection or conclusive_absence â€” never via a bare failure event.
         if (file != "lifecycle-execution.csv") return;
         var rows = Load(file);
         foreach (var (from, ev, _) in rows.Where(r => r.From == "UNKNOWN"))

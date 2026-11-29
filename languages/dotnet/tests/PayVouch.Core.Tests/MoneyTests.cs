@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Reflection;
 using System.Text.Json;
 using Npgsql;
@@ -149,7 +149,7 @@ public class MoneyTests : IAsyncLifetime
     {
         var host = Environment.GetEnvironmentVariable("PAYVOUCH_TEST_DB")
             ?? "Host=localhost;Port=5433;Username=payvouch;Password=local-dev-only";
-        var connString = $"{host};Database=payvouch_test;Maximum Pool Size=250";
+        var connString = $"{host};Database=payvouch_test;Maximum Pool Size=10";
         await using var connection = new NpgsqlConnection(connString);
         await connection.OpenAsync();
         await using (var create = new NpgsqlCommand(
