@@ -18,6 +18,22 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: payvouch
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U payvouch"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PAYVOUCH_TEST_DB: Host=localhost;Port=5432;Username=payvouch;Password=ci-only;Maximum Pool Size=20
     defaults:
       run:
         working-directory: languages/dotnet
