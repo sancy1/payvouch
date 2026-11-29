@@ -32,7 +32,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: '10.0.x' }
       - run: dotnet pack PayVouch.slnx -c Release --nologo
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: payvouch-nuget-packages
           path: languages/dotnet/src/*/bin/Release/*.nupkg
