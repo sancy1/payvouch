@@ -19,7 +19,7 @@ public class PrivyAuthorizationSignerTests
     public void Sign_produces_valid_p256_der_signature()
     {
         using var signer = NewSigner(out var key);
-        var body = JsonDocument.Parse("""{"method":"eth_signTransaction","params":{"transaction":{"to":"0xabc"}}}""").RootElement.Clone();
+        var body = JsonElement.Parse("""{"method":"eth_signTransaction","params":{"transaction":{"to":"0xabc"}}}""");
         var sig = signer.Sign("POST", "https://api.privy.io/v1/wallets/w1/rpc", body, "app_123");
         var sigBytes = Convert.FromBase64String(sig);
 
@@ -40,7 +40,7 @@ public class PrivyAuthorizationSignerTests
     [Fact]
     public void CanonicalJson_sorts_keys_and_minimizes()
     {
-        var doc = JsonDocument.Parse("""{"b":1,"a":{"y":true,"x":"hi"}}""").RootElement;
+        var doc = JsonElement.Parse("""{"b":1,"a":{"y":true,"x":"hi"}}""");
         Assert.Equal("""{"a":{"x":"hi","y":true},"b":1}""", CanonicalJson.Canonicalize(doc));
     }
 
@@ -48,8 +48,8 @@ public class PrivyAuthorizationSignerTests
     public void Sign_changes_with_body()
     {
         using var signer = NewSigner(out _);
-        var body1 = JsonDocument.Parse("""{"a":1}""").RootElement.Clone();
-        var body2 = JsonDocument.Parse("""{"a":2}""").RootElement.Clone();
+        var body1 = JsonElement.Parse("""{"a":1}""");
+        var body2 = JsonElement.Parse("""{"a":2}""");
         var url = "https://api.privy.io/v1/wallets/w1/rpc";
         Assert.NotEqual(
             signer.Sign("POST", url, body1, "app"),
@@ -60,7 +60,7 @@ public class PrivyAuthorizationSignerTests
     public void Sign_changes_with_url()
     {
         using var signer = NewSigner(out _);
-        var body = JsonDocument.Parse("""{"a":1}""").RootElement.Clone();
+        var body = JsonElement.Parse("""{"a":1}""");
         Assert.NotEqual(
             signer.Sign("POST", "https://api.privy.io/v1/wallets/w1/rpc", body, "app"),
             signer.Sign("POST", "https://api.privy.io/v1/wallets/w2/rpc", body, "app"));
@@ -70,7 +70,7 @@ public class PrivyAuthorizationSignerTests
     public void Sign_includes_idempotency_key_in_payload()
     {
         using var signer = NewSigner(out var key);
-        var body = JsonDocument.Parse("""{"a":1}""").RootElement.Clone();
+        var body = JsonElement.Parse("""{"a":1}""");
         var url = "https://api.privy.io/v1/wallets/w1/rpc";
         var sig = signer.Sign("POST", url, body, "app", idempotencyKey: "idem-1");
         var sigBytes = Convert.FromBase64String(sig);

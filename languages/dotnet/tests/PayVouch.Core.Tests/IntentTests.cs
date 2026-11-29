@@ -20,7 +20,7 @@ public class IntentTests : IAsyncLifetime
         return Path.Combine(dir!.FullName, "conformance", "vectors");
     }
 
-    private static JsonElement Meta(string json) => JsonDocument.Parse(json).RootElement.Clone();
+    private static JsonElement Meta(string json) => JsonElement.Parse(json);
 
     private static PaymentIntent VectorIntent(string name)
     {
