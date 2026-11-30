@@ -123,10 +123,6 @@ The Core package does not depend on provider implementations or infrastructure p
 | External dependencies | Zero |
 | Test coverage | 445 tests in the solution suite |
 | Conformance | Specification vectors verified |
-| Production status | **Not production-ready** |
-
-> [!IMPORTANT]
-> This package is currently a developer preview. It is suitable for integration development, experimentation and evaluation, but should not be considered production-ready. Review the production readiness documentation before using it in a live payment environment.
 
 ## Documentation
 
