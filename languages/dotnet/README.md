@@ -46,6 +46,59 @@ dotnet run --project samples/SampleShop   # fake provider, zero credentials
 
 Real Paystack sandbox: set `PAYSTACK_SECRET_KEY`, `PAYSTACK_PUBLIC_KEY`, `PAYSTACK_BASE_URL` and `PAYVOUCH_PAYSTACK_LIVE=false` (see `.env.example`).
 
+## Testing with the fake provider
+
+`PayVouch.Testing` lets you exercise the safety engine with zero credentials. Reference it from your **test** project only — Core never references it, so it cannot be selected in production.
+
+### Script dangerous outcomes
+
+```csharp
+var provider = new FakeProvider();
+
+// First call for this reference: provider accepts but the response is lost.
+// PayVouch must record UNKNOWN — never failure — and resolve via status query.
+provider.Script("order-123", FakeBehaviour.AcceptThenLoseResponse);
+
+var result = await provider.InitiateAsync(request);
+Assert.Equal(ProviderErrorKind.Timeout, result.Error?.Kind);
+Assert.Equal(1, provider.CallCount);           // exactly one provider call
+Assert.Empty(provider.Calls.Where(c => c.Reference != "order-123"));
+```
+
+Available behaviours: `Accept`, `Reject`, `Delay`, `LoseResponse`, `AcceptThenLoseResponse`, `NotFound`, `Redirect`. Set `provider.DefaultBehaviour` for unscripted references.
+
+### Inject webhooks — duplicates, reordering, forgeries
+
+```csharp
+var webhooks = new FakeWebhookInbox();
+webhooks.Enqueue("charge.success", """{"id":"evt_1","data":{"reference":"order-123"}}""");
+webhooks.Enqueue("charge.success", """{"id":"evt_1","data":{"reference":"order-123"}}"""); // duplicate
+
+var first = webhooks.Dequeue();
+var dup   = webhooks.Dequeue(duplicate: true); // same event id — inbox must dedupe
+webhooks.Reorder();                            // out-of-order delivery must not move state backwards
+```
+
+### Replay conformance scenarios
+
+```csharp
+var scenarios = ScenarioLoader.LoadDirectory("conformance/scenarios");
+foreach (var s in scenarios)
+{
+    var report = await ScenarioRunner.RunAsync(s, engine);
+    Assert.True(report.Passed, string.Join("; ", report.Failures));
+}
+```
+
+### Simulate a POS terminal
+
+```csharp
+using var terminal = new PaystackTerminalSimulator();
+terminal.Start();
+// terminal.BaseUrl is a local HTTP endpoint mimicking Paystack Terminal APIs
+terminal.CompletePayment();  // or FailPayment(), or set TerminalOnline = false
+```
+
 ## Handling outcomes
 
 | Outcome | What it means | What your code should do |
