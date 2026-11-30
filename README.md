@@ -64,10 +64,13 @@ Teams usually rebuild these protections in each project. PayVouch provides them 
 | **Privy custody adapter** | Wallet signing + quorum co-signing — sandbox-verified | ✅ C# |
 | **Fake provider + simulator** | Full safety-engine testing with zero credentials | ✅ C# |
 | **Public conformance suite** | `PayVouch.Conformance` — third parties test their own adapters | ✅ C# |
-| **Permit-gated retries** | No second attempt without proof the first cannot succeed | ❌ Not built — Phase 2 |
-| **Refunds, disputes, reconciliation** | Append-only double entry; refunds never exceed captured | ❌ Not built — Phase 2 |
-| **Multi-tenant, approvals, routing** | Isolation, bound approval and safe failover | ❌ Not built — Phase 3 |
-| **Risk, cases and evidence** | Explainable decisions and portable records | ❌ Not built — Phase 4 |
+| **Permit-gated retries** | No second attempt without proof the first cannot succeed | ✅ C# |
+| **Refunds, disputes, reconciliation** | Append-only double entry; refunds never exceed captured | ✅ C# |
+| **Multi-tenant, approvals, routing** | Isolation, bound approval and safe failover | ✅ C# |
+| **Risk, cases and evidence** | Explainable decisions and portable records | ✅ C# |
+| **Extensions** | Mobile/terminal, on-chain, stablecoin, custody signing | ✅ C# |
+
+> All rows above are implemented and covered by the 445-test suite with phase-gate evidence in `docs/delivery/gates/`. Gates were self-reviewed — see [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md) for what independent review is still required.
 
 ### What it is not
 
@@ -225,16 +228,14 @@ Full annotated tree: [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md).
 
 ## Roadmap
 
-| Release | After | Scope and limits |
+| Release | Phase | Scope and limits |
 |:---:|:---:|---|
-| **0.1.0** preview | Phase 1 | ✅ C# core + Paystack/Privy sandbox adapters. Single tenant, no retries, no live-money validation, not independently reviewed |
-| **0.2** | Phase 2 | Ledger and permit-gated retries |
-| **0.3** | Phase 3 | Multi-tenant pilot; routing only as proven |
-| **0.4** | Phase 4 | Risk, cases and evidence |
-| **1.0** | Phase 5 | Only after independent security review, penetration test and two verified adapters |
-| Extensions | Phase 6 | Each behind its own gate |
+| **0.1.x** preview | Phase 1 | ✅ C# core + Paystack/Privy sandbox adapters. Single tenant, no live-money validation, not independently reviewed |
+| **0.2–0.4** | Phases 2–4 | ✅ Implemented and gated in code: ledger, permit-gated retries, refunds, multi-tenant, routing, risk, cases, evidence. Self-reviewed gates only |
+| **0.5** | Phase 6 | ✅ Extensions shipped behind their own gates: mobile/terminal, on-chain, stablecoin, custody |
+| **1.0** | Phase 5 | ⏳ Pending: independent security review, penetration test, live-money validation, signed packages. **Not released** |
 
-Phase 0 (specification and proof) is complete. The [master plan](docs/delivery/PayVouch_Master_Implementation_Plan.docx) covers 62 features in 85 sprints.
+Phase 0 (specification and proof) is complete. The [master plan](docs/delivery/PayVouch_Master_Implementation_Plan.docx) covers 62 features in 85 sprints — all sprint prompts P1–P6 have gate evidence in `docs/delivery/`.
 
 ## Engineering rules
 
