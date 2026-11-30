@@ -1,0 +1,7 @@
+<Project>
+  <!-- Pack the project README into the NuGet package when present.
+       Runs in targets (after default item globbing) so Update finds the None item. -->
+  <ItemGroup Condition="Exists('README.md')">
+    <None Update="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

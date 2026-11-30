@@ -9,7 +9,7 @@
     <Deterministic>true</Deterministic>
 
     <!-- NuGet package metadata (shared). Per-project PackageId/Description in each csproj. -->
-    <Version>0.1.1</Version>
+    <Version>0.1.2</Version>
     <Authors>PayVouch</Authors>
     <Company>PayVouch</Company>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -22,9 +22,4 @@
     <IsPackable>true</IsPackable>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
-
-  <!-- Pack the project README into the NuGet package when present. -->
-  <ItemGroup Condition="Exists('README.md')">
-    <None Include="README.md" Pack="true" PackagePath="\" />
-  </ItemGroup>
 </Project>
