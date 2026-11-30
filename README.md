@@ -146,13 +146,13 @@ Each folder has its own build, tests, version and CI workflow. Choose the one yo
 
 | Language | Folder | Published package | Requires | Plan order | Status |
 |---|---|---|---|---|:---:|
-| C# / .NET | [languages/dotnet](languages/dotnet/README.md) | [NuGet: PayVouch.*](https://www.nuget.org/packages/PayVouch.Core/0.1.0) | .NET 10 SDK | 1st, reference | ✅ v0.1.0 |
+| C# / .NET | [languages/dotnet](languages/dotnet/README.md) | [NuGet: PayVouch.*](https://www.nuget.org/packages/PayVouch.Core/) | .NET 10 SDK | 1st, reference | ✅ v0.1.0 |
 | Java | [languages/java](languages/java/README.md) | — not yet published | JDK 21, Maven 3.9 | 2nd | Skeleton |
 | Python | [languages/python](languages/python/README.md) | — not yet published | Python 3.11+ | 3rd | Skeleton |
 | TypeScript | [languages/typescript](languages/typescript/README.md) | — not yet published | Node.js 22+ | On demand | Skeleton |
 | Go | [languages/go](languages/go/README.md) | — not yet published | Go 1.24+ | On demand | Skeleton |
 
-**C# packages on NuGet** (`0.1.0`): [PayVouch.Core](https://www.nuget.org/packages/PayVouch.Core/0.1.0) · [PayVouch.Providers](https://www.nuget.org/packages/PayVouch.Providers/0.1.0) · [PayVouch.Providers.Paystack](https://www.nuget.org/packages/PayVouch.Providers.Paystack/0.1.0) · [PayVouch.Providers.Privy](https://www.nuget.org/packages/PayVouch.Providers.Privy/0.1.0) · [PayVouch.Storage.PostgreSql](https://www.nuget.org/packages/PayVouch.Storage.PostgreSql/0.1.0) · [PayVouch.AspNetCore](https://www.nuget.org/packages/PayVouch.AspNetCore/0.1.0) · [PayVouch.Webhooks](https://www.nuget.org/packages/PayVouch.Webhooks/0.1.0) · [PayVouch.Conformance](https://www.nuget.org/packages/PayVouch.Conformance/0.1.0) · [PayVouch.Testing](https://www.nuget.org/packages/PayVouch.Testing/0.1.0)
+**C# packages on NuGet** (latest): [PayVouch.Core](https://www.nuget.org/packages/PayVouch.Core/) · [PayVouch.Providers](https://www.nuget.org/packages/PayVouch.Providers/) · [PayVouch.Providers.Paystack](https://www.nuget.org/packages/PayVouch.Providers.Paystack/) · [PayVouch.Providers.Privy](https://www.nuget.org/packages/PayVouch.Providers.Privy/) · [PayVouch.Storage.PostgreSql](https://www.nuget.org/packages/PayVouch.Storage.PostgreSql/) · [PayVouch.AspNetCore](https://www.nuget.org/packages/PayVouch.AspNetCore/) · [PayVouch.Webhooks](https://www.nuget.org/packages/PayVouch.Webhooks/) · [PayVouch.Conformance](https://www.nuget.org/packages/PayVouch.Conformance/) · [PayVouch.Testing](https://www.nuget.org/packages/PayVouch.Testing/)
 
 The order is a recommendation. Whichever language goes first becomes the reference and completes the shared specification. **C# is the reference implementation.**
 
