@@ -64,10 +64,10 @@ Teams usually rebuild these protections in each project. PayVouch provides them 
 | **Privy custody adapter** | Wallet signing + quorum co-signing — sandbox-verified | ✅ C# |
 | **Fake provider + simulator** | Full safety-engine testing with zero credentials | ✅ C# |
 | **Public conformance suite** | `PayVouch.Conformance` — third parties test their own adapters | ✅ C# |
-| **Permit-gated retries** | No second attempt without proof the first cannot succeed | Phase 2 |
-| **Refunds, disputes, reconciliation** | Append-only double entry; refunds never exceed captured | Phase 2 |
-| **Multi-tenant, approvals, routing** | Isolation, bound approval and safe failover | Phase 3 |
-| **Risk, cases and evidence** | Explainable decisions and portable records | Phase 4 |
+| **Permit-gated retries** | No second attempt without proof the first cannot succeed | ❌ Not built — Phase 2 |
+| **Refunds, disputes, reconciliation** | Append-only double entry; refunds never exceed captured | ❌ Not built — Phase 2 |
+| **Multi-tenant, approvals, routing** | Isolation, bound approval and safe failover | ❌ Not built — Phase 3 |
+| **Risk, cases and evidence** | Explainable decisions and portable records | ❌ Not built — Phase 4 |
 
 ### What it is not
 
