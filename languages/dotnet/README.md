@@ -2,7 +2,7 @@
 
 Payment-safety core, provider adapters and ASP.NET Core integration for .NET 10 — for developers building payment flows who need idempotency, honest outcomes and crash recovery without rebuilding them per project.
 
-> **Preview.** v0.1.0 developer preview. 445 tests pass; Paystack and Privy verified against sandbox only. Not independently security-reviewed. Do not use with live money until the [production-readiness checklist](../../../PRODUCTION_READINESS.md) is complete.
+> **Preview.** v0.1.x developer preview. 445 tests pass; Paystack and Privy verified against sandbox only. All phases (1–4, 6) are implemented and gated in `docs/delivery/gates/` — gates are self-reviewed, not independently audited. Do not use with live money until the [production-readiness checklist](../../../PRODUCTION_READINESS.md) is complete.
 
 ## Install
 
@@ -74,8 +74,11 @@ A cancelled `CancellationToken` **after** the provider call was dispatched also 
 | Fake provider, failure simulator, webhook queue | Available |
 | Public conformance suite (`PayVouch.Conformance`) | Available |
 | ASP.NET Core minimal-API endpoints + security middleware | Available |
-| Refunds, captures, voids, disputes | Planned (Phase 2) |
-| Permit-gated retries, multi-tenant, routing | Planned (Phase 3) |
+| Permit-gated retries (Phase 2) | Available — core engine |
+| Refunds, disputes, reconciliation (Phase 2) | Available — core engine; no HTTP endpoints yet |
+| Multi-tenant isolation, approvals, routing (Phase 3) | Available |
+| Risk engine, cases, evidence export (Phase 4) | Available |
+| Extensions: mobile/terminal, on-chain, stablecoin, custody (Phase 6) | Available |
 
 ## Configuration
 
@@ -107,10 +110,9 @@ See the [provider adapter guide](../../../docs/provider-adapter-guide.md) and th
 
 ## Limits
 
-- **Single tenant per deployment** in this version.
-- **No automated financial-write retries** — Phase 2 execution permits are not implemented.
-- **No live-money validation yet** — sandbox-verified only.
-- Refunds, captures, voids and disputes are declared in the contract but throw `NotSupportedException` until Phase 2.
+- **Preview, not production-certified** — sandbox-verified only; no live-money validation, no independent security review.
+- **HTTP surface is charge/status/webhook only** — refund, retry and dispute flows exist in core and storage but are not exposed as endpoints yet.
+- **Gates are self-reviewed** — see `docs/delivery/gates/` for evidence and `PRODUCTION_READINESS.md` for the 16-item production checklist (0/16 done).
 - It is not a payment gateway and holds no funds. It never accepts card numbers, CVVs or PINs.
 
 ## Help and security
