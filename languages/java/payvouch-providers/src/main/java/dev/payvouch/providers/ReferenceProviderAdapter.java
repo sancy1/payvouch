@@ -85,7 +85,14 @@ public final class ReferenceProviderAdapter implements ProviderAdapter {
                     .POST(HttpRequest.BodyPublishers.ofString(MAPPER.writeValueAsString(payload)))
                     .build();
             return http.sendAsync(httpRequest, HttpResponse.BodyHandlers.ofString())
-                    .thenApply(resp -> mapInitiate(resp.body()))
+                    .thenApply(resp -> {
+                        // Non-2xx is an unclear answer, never a definitive rejection.
+                        if (resp.statusCode() < 200 || resp.statusCode() >= 300)
+                            return InitiateResult.fail(new ProviderError(
+                                    dev.payvouch.core.providers.ProviderErrorKind.TIMEOUT, null,
+                                    "provider returned HTTP " + resp.statusCode()));
+                        return mapInitiate(resp.body());
+                    })
                     .exceptionally(ex -> new InitiateResult(false, null,
                             new ProviderError(dev.payvouch.core.providers.ProviderErrorKind.TIMEOUT,
                                     null, ex.getMessage())));
@@ -102,7 +109,13 @@ public final class ReferenceProviderAdapter implements ProviderAdapter {
                 .timeout(Duration.ofSeconds(10))
                 .GET().build();
         return http.sendAsync(httpRequest, HttpResponse.BodyHandlers.ofString())
-                .thenApply(resp -> mapStatus(resp.body()))
+                .thenApply(resp -> {
+                    if (resp.statusCode() < 200 || resp.statusCode() >= 300)
+                        return new StatusResult("unknown", null, new ProviderError(
+                                dev.payvouch.core.providers.ProviderErrorKind.TIMEOUT, null,
+                                "provider returned HTTP " + resp.statusCode()));
+                    return mapStatus(resp.body());
+                })
                 .exceptionally(ex -> new StatusResult("unknown", null,
                         new ProviderError(dev.payvouch.core.providers.ProviderErrorKind.TIMEOUT, null, ex.getMessage())));
     }
@@ -118,7 +131,11 @@ public final class ReferenceProviderAdapter implements ProviderAdapter {
                 Mac mac = Mac.getInstance("HmacSHA256");
                 mac.init(new SecretKeySpec(secret.reveal().getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
                 String expected = HexFormat.of().formatHex(mac.doFinal(rawBody));
-                boolean ok = provided.equalsIgnoreCase(expected);
+                byte[] expectedBytes = expected.getBytes(StandardCharsets.US_ASCII);
+                byte[] providedBytes = provided.toLowerCase(java.util.Locale.ROOT)
+                        .getBytes(StandardCharsets.US_ASCII);
+                boolean ok = expectedBytes.length == providedBytes.length
+                        && java.security.MessageDigest.isEqual(expectedBytes, providedBytes);
                 return ok ? WebhookVerification.ok(null)
                         : WebhookVerification.fail(new ProviderError(
                                 dev.payvouch.core.providers.ProviderErrorKind.AUTHENTICATION, null, "signature mismatch"));

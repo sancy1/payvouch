@@ -4,10 +4,20 @@ import dev.payvouch.core.crypto.KeyVersion;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-/** Fake KMS client for tests. Simulates outage. */
+/**
+ * Fake KMS client for tests. Simulates outage. Its "signatures" are reversible bytes —
+ * NEVER use in production. Construction is refused when PAYVOUCH_ENVIRONMENT=production.
+ */
 public final class FakeKmsClient implements KmsClient {
     private volatile boolean outage;
     private int version = 1;
+
+    public FakeKmsClient() {
+        String env = System.getenv("PAYVOUCH_ENVIRONMENT");
+        if (env != null && env.equalsIgnoreCase("production"))
+            throw new IllegalStateException(
+                    "FakeKmsClient is test-only and must not be used in production.");
+    }
 
     public void setOutage(boolean outage) { this.outage = outage; }
 

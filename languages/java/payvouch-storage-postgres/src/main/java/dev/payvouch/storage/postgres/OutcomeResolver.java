@@ -224,8 +224,20 @@ public final class OutcomeResolver {
         });
     }
 
-    /** Unresolved queue: UNKNOWN operations with age, value and owner. */
+    /** Unresolved queue for one tenant. */
     public CompletableFuture<List<UnresolvedOperation>> unresolved(UUID tenantId) {
+        if (tenantId == null)
+            return CompletableFuture.failedFuture(
+                    new IllegalArgumentException("tenantId is required; use unresolvedAllTenants() for ops sweeps."));
+        return unresolvedInternal(tenantId);
+    }
+
+    /** Unresolved queue across all tenants. Ops tooling only — never expose to tenant-facing callers. */
+    public CompletableFuture<List<UnresolvedOperation>> unresolvedAllTenants() {
+        return unresolvedInternal(null);
+    }
+
+    private CompletableFuture<List<UnresolvedOperation>> unresolvedInternal(UUID tenantId) {
         return CompletableFuture.supplyAsync(() -> {
             String sql = "SELECT o.operation_id, o.public_ref, o.tenant_id, i.amount_minor, i.currency, o.created_at "
                     + "FROM operation o "

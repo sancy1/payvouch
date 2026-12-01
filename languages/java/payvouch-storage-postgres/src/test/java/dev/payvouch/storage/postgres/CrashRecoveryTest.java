@@ -118,7 +118,7 @@ class CrashRecoveryTest {
         assertEquals(1, fake.callCount());
 
         CrashRecoverySweeper sweeper = new CrashRecoverySweeper(store(), TestDb.conn(TestDb.TEST_DB));
-        sweeper.sweep(null).join();
+        sweeper.sweepAllTenants().join();
 
         // Recovery resolves via status query; never re-dispatches.
         ProviderProfile profile = paystackProfile();
@@ -137,7 +137,7 @@ class CrashRecoveryTest {
         assertEquals(0, fake.callCount());
 
         CrashRecoverySweeper sweeper = new CrashRecoverySweeper(store(), TestDb.conn(TestDb.TEST_DB));
-        sweeper.sweep(null).join();
+        sweeper.sweepAllTenants().join();
 
         ProviderProfile profile = paystackProfile();
         OutcomeResolver resolver = new OutcomeResolver(store(), TestDb.conn(TestDb.TEST_DB));

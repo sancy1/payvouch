@@ -136,7 +136,7 @@ class OutcomeResolverTest {
         fake.script("req-q", FakeBehaviour.LoseResponse, FakeBehaviour.NotFound);
         Seed seed = seedAndExecuteUnknown(fake, "req-q");
 
-        List<UnresolvedOperation> unresolved = resolver().unresolved(null).join();
+        List<UnresolvedOperation> unresolved = resolver().unresolvedAllTenants().join();
         UnresolvedOperation item = unresolved.stream()
                 .filter(u -> u.operationId().equals(seed.operationId())).findFirst().orElseThrow();
         assertEquals(seed.tenantId(), item.tenantId());

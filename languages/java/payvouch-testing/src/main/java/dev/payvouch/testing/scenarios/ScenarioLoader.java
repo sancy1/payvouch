@@ -10,7 +10,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
+import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
+import org.yaml.snakeyaml.constructor.SafeConstructor;
 
 /** Loads and validates conformance scenario YAML files. */
 public final class ScenarioLoader {
@@ -18,7 +20,7 @@ public final class ScenarioLoader {
 
     private ScenarioLoader() { }
 
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings("uncnew SafeConstructor(new LoaderOptions())hecked")
     public static Scenario load(String yaml) {
         Yaml y = new Yaml();
         Map<String, Object> raw = y.load(yaml);

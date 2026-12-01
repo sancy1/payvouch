@@ -15,6 +15,7 @@ public final class LogRedactor {
 
     private static final Pattern CARD_CANDIDATE = Pattern.compile("\\b\\d(?:[ -]?\\d){12,18}\\b");
     private static final Pattern SECRET_ASSIGNMENT = Pattern.compile("(?i)(api[_-]?key|secret|token|password)\\s*[:=]\\s*[\"'][^\"']{8,}[\"']");
+    private static final Pattern SECRET_ASSIGNMENT_UNQUOTED = Pattern.compile("(?i)(api[_-]?key|secret|token|password)\\s*[:=]\\s*[A-Za-z0-9_\\-+/=.]{8,}");
 
     private LogRedactor() { }
 
@@ -31,6 +32,15 @@ public final class LogRedactor {
             m.appendReplacement(sb, Matcher.quoteReplacement(v.substring(0, idx + 1) + " [REDACTED]"));
         }
         m.appendTail(sb);
+        result = sb.toString();
+        Matcher unquoted = SECRET_ASSIGNMENT_UNQUOTED.matcher(result);
+        sb = new StringBuilder();
+        while (unquoted.find()) {
+            String v = unquoted.group();
+            int idx = indexOfAny(v, ':', '=');
+            unquoted.appendReplacement(sb, Matcher.quoteReplacement(v.substring(0, idx + 1) + " [REDACTED]"));
+        }
+        unquoted.appendTail(sb);
         result = sb.toString();
         Matcher cards = CARD_CANDIDATE.matcher(result);
         sb = new StringBuilder();

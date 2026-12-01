@@ -10,7 +10,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
+import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
+import org.yaml.snakeyaml.constructor.SafeConstructor;
 
 /** Loads provider profiles from YAML (conformance/provider-profiles/&lt;provider&gt;/profile.yaml). */
 public final class ProviderProfileLoader {
@@ -21,7 +23,7 @@ public final class ProviderProfileLoader {
 
     @SuppressWarnings("unchecked")
     public static ProviderProfile load(String yaml) {
-        Yaml y = new Yaml();
+        Yaml y = new Yaml(new SafeConstructor(new LoaderOptions()));
         Map<String, Object> raw = y.load(yaml);
         if (raw == null) throw new IllegalStateException("Empty provider profile.");
 

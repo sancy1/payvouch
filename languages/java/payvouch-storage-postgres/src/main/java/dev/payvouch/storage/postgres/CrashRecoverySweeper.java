@@ -40,8 +40,20 @@ public final class CrashRecoverySweeper {
         return Math.max(60, (int) (timeout.toMillis() / 1000.0 + 30));
     }
 
-    /** Sweeps stale in-flight operations to UNKNOWN. Returns the number swept. */
+    /** Sweeps stale in-flight operations to UNKNOWN for one tenant. Returns the number swept. */
     public CompletableFuture<Integer> sweep(UUID tenantId) {
+        if (tenantId == null)
+            return CompletableFuture.failedFuture(
+                    new IllegalArgumentException("tenantId is required; use sweepAllTenants() for ops sweeps."));
+        return sweepInternal(tenantId);
+    }
+
+    /** Sweeps stale in-flight operations across all tenants. Ops tooling only. */
+    public CompletableFuture<Integer> sweepAllTenants() {
+        return sweepInternal(null);
+    }
+
+    private CompletableFuture<Integer> sweepInternal(UUID tenantId) {
         return findStale(tenantId).thenCompose(stale -> {
             CompletableFuture<Integer> chain = CompletableFuture.completedFuture(0);
             for (UUID[] pair : stale) {

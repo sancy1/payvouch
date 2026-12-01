@@ -52,7 +52,11 @@ public final class MultiPartyApproval {
         return valid >= required;
     }
 
-    /** Logs an emergency override. Override alerts. */
+    /**
+     * Records an emergency override for audit and alerting. Overrides NEVER satisfy
+     * quorum: {@link #isQuorumMet} ignores them by design. An override is a signal for
+     * human review, not an authorization bypass.
+     */
     public synchronized void emergencyOverride(String justification, String approvedBy, Instant now) {
         overrides.add(new EmergencyOverride(
                 "override_" + UUID.randomUUID().toString().replace("-", ""),

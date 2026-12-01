@@ -90,7 +90,7 @@ public final class PrivyCustodyProvider implements CustodyProvider {
                         String responseBody = resp.body();
                         if (resp.statusCode() < 200 || resp.statusCode() >= 300)
                             return new SigningResponse(false, null,
-                                    "http_" + resp.statusCode() + ": " + truncate(responseBody));
+                                    "http_" + resp.statusCode());
                         try {
                             JsonNode root = MAPPER.readTree(responseBody);
                             JsonNode data = root.path("data");
@@ -98,7 +98,7 @@ public final class PrivyCustodyProvider implements CustodyProvider {
                                 return new SigningResponse(true,
                                         data.path("signed_transaction").asText(), null);
                             return new SigningResponse(false, null,
-                                    "unexpected_response: " + truncate(responseBody));
+                                    "unexpected_response");
                         } catch (Exception e) {
                             return new SigningResponse(false, null,
                                     "invalid_response_json: " + e.getMessage());
@@ -115,7 +115,4 @@ public final class PrivyCustodyProvider implements CustodyProvider {
         }
     }
 
-    private static String truncate(String s) {
-        return s.length() <= 300 ? s : s.substring(0, 300);
-    }
 }

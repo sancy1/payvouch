@@ -133,6 +133,28 @@ class RefundTest {
     }
 
     @Test
+    void refundAgainstNonSucceededOperationIsRejected() throws Exception {
+        UUID tenantId = UUID.randomUUID();
+        UUID operationId = UUID.randomUUID();
+        UUID intentId = UUID.randomUUID();
+        TestDb.exec("INSERT INTO tenant VALUES (?, now())", TestDb.TEST_DB, tenantId);
+        TestDb.exec(
+                "INSERT INTO payment_intent(tenant_id,intent_id,version,amount_minor,currency,canonical_json,digest,canon_version) "
+                        + "VALUES (?, ?, 1, 100000, 'NGN', '{}', decode(repeat('00',32),'hex'), 1)",
+                TestDb.TEST_DB, tenantId, intentId);
+        TestDb.exec(
+                "INSERT INTO operation(tenant_id,operation_id,public_ref,intent_id,intent_version,execution_state) "
+                        + "VALUES (?, ?, ?, ?, 1, 'UNKNOWN')",
+                TestDb.TEST_DB, tenantId, operationId,
+                "pv-" + UUID.randomUUID().toString().replace("-", ""), intentId);
+        TenantContext tenant = TenantContext.create(tenantId);
+        UUID refundOp = seedRefundOperation(tenant);
+        RefundStore store = store();
+        assertThrows(CompletionException.class, () -> store
+                .reserve(tenant, refundOp, operationId, 1000, "NGN").join());
+    }
+
+    @Test
     void disputeRecordWithDeadline() throws Exception {
         Seed seed = seedCaptured(100000);
         RefundStore store = store();

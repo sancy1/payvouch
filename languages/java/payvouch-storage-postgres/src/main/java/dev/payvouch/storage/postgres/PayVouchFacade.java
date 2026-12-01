@@ -2,6 +2,7 @@ package dev.payvouch.storage.postgres;
 
 import dev.payvouch.core.execution.OutcomeKind;
 import dev.payvouch.core.idempotency.IdempotencyFingerprint;
+import dev.payvouch.core.idempotency.IdempotencyMismatchException;
 import dev.payvouch.core.intents.PaymentIntent;
 import dev.payvouch.core.operations.Operation;
 import dev.payvouch.core.providers.InitiateRequest;
@@ -34,6 +35,9 @@ public final class PayVouchFacade {
     public CompletableFuture<ChargeResult> charge(TenantContext tenant, String idemKey,
                                                   PaymentIntent intent,
                                                   ProviderAdapter adapter) {
+        if (!intent.tenantId().equals(tenant.tenantId()))
+            return CompletableFuture.failedFuture(new IllegalArgumentException(
+                    "Intent tenant does not match the tenant context."));
         return intents.save(intent)
                 .thenCompose(v -> {
                     String fingerprint = IdempotencyFingerprint.forIntent("charge", intent, idemKey);
@@ -42,8 +46,7 @@ public final class PayVouchFacade {
                 })
                 .thenCompose(reservation -> {
                     if (reservation.kind() == ReservationKind.Mismatch)
-                        return CompletableFuture.failedFuture(new IllegalStateException(
-                                "Idempotency key reused with different content (422)."));
+                        return CompletableFuture.failedFuture(new IdempotencyMismatchException());
                     if (reservation.kind() == ReservationKind.Replay) {
                         return operations.getOperationState(tenant, reservation.operationId())
                                 .thenApply(existing -> new ChargeResult(

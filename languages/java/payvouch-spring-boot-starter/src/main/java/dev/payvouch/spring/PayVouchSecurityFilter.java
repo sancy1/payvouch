@@ -47,6 +47,8 @@ public class PayVouchSecurityFilter extends OncePerRequestFilter {
         response.setHeader("X-XSS-Protection", "1; mode=block");
         response.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
         response.setHeader("Content-Security-Policy", ContentSecurityPolicy.build());
+        if (isProduction)
+            response.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
 
         // Input limits: reject oversized bodies.
         long contentLength = request.getContentLengthLong();

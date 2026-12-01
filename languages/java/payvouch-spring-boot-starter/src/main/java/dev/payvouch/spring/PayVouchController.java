@@ -1,6 +1,7 @@
 package dev.payvouch.spring;
 
 import dev.payvouch.core.ExecutionState;
+import dev.payvouch.core.idempotency.IdempotencyMismatchException;
 import dev.payvouch.core.idempotency.MissingIdempotencyKeyException;
 import dev.payvouch.core.intents.PaymentIntent;
 import dev.payvouch.core.money.Money;
@@ -60,6 +61,12 @@ public class PayVouchController {
                 (ResponseEntity<?>) ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
         if (body == null) return CompletableFuture.completedFuture((ResponseEntity<?>) ResponseEntity.badRequest()
                 .body(Map.of("error", "invalid_request")));
+        if (body.methods() == null || body.methods().isEmpty()
+                || body.payerRef() == null || body.payerRef().isBlank()
+                || body.payeeRef() == null || body.payeeRef().isBlank()
+                || body.purpose() == null || body.purpose().isBlank())
+            return CompletableFuture.completedFuture((ResponseEntity<?>) ResponseEntity.badRequest()
+                    .body(Map.of("error", "invalid_request")));
         try {
             PaymentIntent intent = PaymentIntent.create(
                     options.tenantId(), Money.of(body.amountMinor(), body.currency()),
@@ -108,7 +115,9 @@ public class PayVouchController {
                     (ResponseEntity<?>) ResponseEntity.notFound().build());
 
         Map<String, String> headerMap = new HashMap<>();
-        headers.forEach((k, v) -> headerMap.put(k, v.isEmpty() ? "" : v.get(0)));
+        // Normalize to lowercase: verifiers look up lowercase header names.
+        headers.forEach((k, v) -> headerMap.put(k.toLowerCase(java.util.Locale.ROOT),
+                v.isEmpty() ? "" : v.get(0)));
 
         TenantContext tenant = TenantContext.create(options.tenantId());
         return inbox.receive(tenant, providerId, rawBody, headerMap, webhookVerifier)
@@ -183,6 +192,9 @@ public class PayVouchController {
             return ResponseEntity.badRequest().body(Map.of("error", "missing_idempotency_key"));
         if (cause instanceof IllegalArgumentException)
             return ResponseEntity.badRequest().body(Map.of("error", "invalid_amount"));
+        if (cause instanceof IdempotencyMismatchException)
+            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)
+                    .body(Map.of("error", "idempotency_mismatch"));
         if (cause instanceof IllegalStateException && cause.getMessage() != null
                 && cause.getMessage().contains("422"))
             return ResponseEntity.unprocessableEntity().body(Map.of("error", "idempotency_mismatch"));

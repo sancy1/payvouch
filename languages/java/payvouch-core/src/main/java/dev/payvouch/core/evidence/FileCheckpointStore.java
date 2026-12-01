@@ -49,6 +49,7 @@ public final class FileCheckpointStore {
             List<Path> matches = files
                     .filter(p -> p.getFileName().toString().startsWith(prefix)
                             && p.getFileName().toString().endsWith(".json"))
+                    .filter(p -> isNumericSeq(p.getFileName().toString()))
                     .sorted(Comparator.comparingLong(p -> seqOf(p.getFileName().toString())))
                     .toList();
             if (matches.isEmpty()) return null;
@@ -57,6 +58,11 @@ public final class FileCheckpointStore {
         } catch (IOException e) {
             throw new IllegalStateException(e);
         }
+    }
+    private static boolean isNumericSeq(String fileName) {
+        String base = fileName.substring(0, fileName.length() - ".json".length());
+        String seq = base.substring(base.lastIndexOf('-') + 1);
+        return seq.chars().allMatch(Character::isDigit) && !seq.isEmpty();
     }
 
     private static long seqOf(String fileName) {

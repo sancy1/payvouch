@@ -119,7 +119,11 @@ public final class FakeProviderAdapter implements ProviderAdapter {
                 Mac mac = Mac.getInstance("HmacSHA256");
                 mac.init(new SecretKeySpec(secret.reveal().getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
                 String expected = HexFormat.of().formatHex(mac.doFinal(rawBody));
-                boolean ok = provided.equalsIgnoreCase(expected);
+                byte[] expectedBytes = expected.getBytes(StandardCharsets.US_ASCII);
+                byte[] providedBytes = provided.toLowerCase(java.util.Locale.ROOT)
+                        .getBytes(StandardCharsets.US_ASCII);
+                boolean ok = expectedBytes.length == providedBytes.length
+                        && java.security.MessageDigest.isEqual(expectedBytes, providedBytes);
                 return ok ? WebhookVerification.ok(null)
                         : WebhookVerification.fail(new ProviderError(
                                 dev.payvouch.core.providers.ProviderErrorKind.AUTHENTICATION, null, "signature mismatch"));

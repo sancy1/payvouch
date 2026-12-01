@@ -52,10 +52,12 @@ public final class RefundStore {
                         lockOp.executeQuery().close();
                     }
 
-                    // Captured amount from the original operation's intent.
+                    // Captured amount from the original operation's intent. Only a
+                    // SUCCEEDED operation has captured funds; anything else (UNKNOWN,
+                    // REJECTED, in-flight) must not be refundable.
                     long captured;
                     try (PreparedStatement cap = c.prepareStatement(
-                            "SELECT pi.amount_minor FROM operation o JOIN payment_intent pi "
+                            "SELECT pi.amount_minor, o.execution_state FROM operation o JOIN payment_intent pi "
                                     + "ON pi.tenant_id=o.tenant_id AND pi.intent_id=o.intent_id AND pi.version=o.intent_version "
                                     + "WHERE o.tenant_id=? AND o.operation_id=?")) {
                         cap.setObject(1, tenant.tenantId());
@@ -64,6 +66,11 @@ public final class RefundStore {
                             if (!rs.next()) {
                                 c.rollback();
                                 return null;
+                            }
+                            if (!"SUCCEEDED".equals(rs.getString(2))) {
+                                c.rollback();
+                                throw new IllegalStateException(
+                                        "Cannot refund: original operation is not SUCCEEDED.");
                             }
                             captured = rs.getLong(1);
                         }

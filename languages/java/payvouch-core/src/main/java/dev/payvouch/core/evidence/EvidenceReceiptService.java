@@ -33,7 +33,10 @@ public final class EvidenceReceiptService {
     public static boolean verify(EvidenceReceipt receipt, String secret) {
         String canonical = canonicalize(receipt.records(), receipt.salt());
         String expected = sign(canonical, secret);
-        return receipt.signature().equals(expected);
+        byte[] expectedBytes = expected.getBytes(StandardCharsets.US_ASCII);
+        byte[] actualBytes = receipt.signature().getBytes(StandardCharsets.US_ASCII);
+        return expectedBytes.length == actualBytes.length
+                && java.security.MessageDigest.isEqual(expectedBytes, actualBytes);
     }
 
     /** Canonicalizes records with salt for selective disclosure. */
