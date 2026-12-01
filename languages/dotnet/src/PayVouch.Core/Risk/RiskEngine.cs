@@ -26,13 +26,19 @@ public sealed class RiskEngine
         _shadowMode = shadowMode;
     }
 
-    /// <summary>Evaluates a payment. Returns decision with reasons.</summary>
-    public RiskDecision Evaluate(long amountMinor, IReadOnlyList<RiskSignal> signals, bool isHighValue)
+    /// <summary>
+    /// Evaluates a payment. Returns decision with reasons.
+    /// The deterministic block limit is 10,000 major units of the given currency
+    /// (minor units derived from the ISO 4217 exponent). Pass <paramref name="currency"/>
+    /// for accurate conversion; when null, exponent 2 is assumed.
+    /// </summary>
+    public RiskDecision Evaluate(long amountMinor, IReadOnlyList<RiskSignal> signals, bool isHighValue, string? currency = null)
     {
         var reasons = new List<string>();
 
         // Deterministic limits always apply.
-        if (amountMinor > 1000000) // 10,000.00
+        var blockLimitMinor = CurrencyUnits.ToMinorUnits(10_000m, currency);
+        if (amountMinor > blockLimitMinor)
         {
             reasons.Add("amount exceeds deterministic limit");
             return new RiskDecision(RiskDecisionKind.Block, reasons, _ruleVersion);

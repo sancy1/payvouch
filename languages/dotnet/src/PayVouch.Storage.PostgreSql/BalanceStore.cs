@@ -88,6 +88,7 @@ public sealed class BalanceStore
     /// </summary>
     public async Task<Guid?> HoldAsync(TenantContext tenant, Guid accountId, long amountMinor, string currency, Guid? operationId, TimeSpan ttl, CancellationToken cancellationToken = default)
     {
+        if (amountMinor <= 0) throw new ArgumentOutOfRangeException(nameof(amountMinor), "hold amount must be positive");
         var holdId = Guid.NewGuid();
         await using var connection = new NpgsqlConnection(_connectionString);
         await connection.OpenAsync(cancellationToken).ConfigureAwait(false);

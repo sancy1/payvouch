@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Npgsql;
 using PayVouch.Core.Reconciliation;
 using PayVouch.Core.Storage;
@@ -44,7 +45,7 @@ public sealed class ReconStore
         command.Parameters.AddWithValue("r", (object?)b.Reference ?? DBNull.Value);
         command.Parameters.AddWithValue("m", (object?)b.AmountMinor ?? DBNull.Value);
         command.Parameters.AddWithValue("c", (object?)b.Currency ?? DBNull.Value);
-        command.Parameters.AddWithValue("e", $"{{\"evidence\":\"{b.Evidence}\"}}");
+        command.Parameters.AddWithValue("e", JsonSerializer.Serialize(new { evidence = b.Evidence }));
         await command.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
         return breakId;
     }

@@ -57,9 +57,11 @@ public sealed class SagaOrchestrator
                     State = SagaState.Paused;
                     return State;
                 case StepStatus.Failed:
-                    // Compensate completed steps in reverse order.
-                    await CompensateAsync(completed, cancellationToken).ConfigureAwait(false);
-                    State = SagaState.Balanced; // balanced: all compensated
+                    // Compensate completed steps in reverse order. If any compensation
+                    // fails or is Unknown, the saga is Parked — not Balanced — because
+                    // money may be inconsistent and needs manual resolution.
+                    var compensated = await CompensateAsync(completed, cancellationToken).ConfigureAwait(false);
+                    State = compensated ? SagaState.Balanced : SagaState.Parked;
                     return State;
                 default:
                     State = SagaState.Failed;
@@ -71,17 +73,42 @@ public sealed class SagaOrchestrator
         return State;
     }
 
-    private async Task CompensateAsync(List<int> completed, CancellationToken cancellationToken)
+    /// <summary>
+    /// Compensates completed steps in reverse order. Returns true only if every
+    /// compensation succeeded; false if any failed, returned Unknown, or threw.
+    /// </summary>
+    private async Task<bool> CompensateAsync(List<int> completed, CancellationToken cancellationToken)
     {
-        if (_compensate is null) return;
+        if (_compensate is null) return completed.Count == 0;
+        var allOk = true;
         for (var i = completed.Count - 1; i >= 0; i--)
         {
             var stepNo = completed[i];
             var step = _steps.First(s => s.StepNo == stepNo);
             if (step.CompensationKind is null) continue;
             var compStep = step with { Kind = step.CompensationKind };
-            _log.Add((step.StepNo, StepStatus.Compensated));
-            await _compensate(compStep, cancellationToken).ConfigureAwait(false);
+            StepResult result;
+            try
+            {
+                result = await _compensate(compStep, cancellationToken).ConfigureAwait(false);
+            }
+            catch
+            {
+                _log.Add((step.StepNo, StepStatus.Unknown));
+                allOk = false;
+                continue;
+            }
+            if (result.Status == StepStatus.Succeeded)
+            {
+                _log.Add((step.StepNo, StepStatus.Compensated));
+            }
+            else
+            {
+                // Failed or Unknown compensation: log actual status, mark not balanced.
+                _log.Add((step.StepNo, result.Status));
+                allOk = false;
+            }
         }
+        return allOk;
     }
 }

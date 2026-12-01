@@ -69,12 +69,18 @@ public sealed class HybridKeyPair : IDisposable
     /// <summary>Reconstructs a key pair from ExportPrivateKey bytes.</summary>
     public static HybridKeyPair ImportPrivateKey(byte[] privateKeyBytes)
     {
-        if (privateKeyBytes.Length < 5 || privateKeyBytes[0] != PublicKeyVersion)
+        if (privateKeyBytes is null || privateKeyBytes.Length < 5 || privateKeyBytes[0] != PublicKeyVersion)
             throw new CryptographicException("Unsupported hybrid private key format.");
         var classicalLen = (privateKeyBytes[1] << 8) | privateKeyBytes[2];
-        var classicalPkcs8 = privateKeyBytes.AsSpan(3, classicalLen).ToArray();
         var pqLenOffset = 3 + classicalLen;
+        // Bounds-check every length field before indexing; malformed input must not
+        // cause IndexOutOfRange (caller-supplied bytes are untrusted).
+        if (classicalLen <= 0 || pqLenOffset + 2 > privateKeyBytes.Length)
+            throw new CryptographicException("Truncated hybrid private key: classical section out of range.");
+        var classicalPkcs8 = privateKeyBytes.AsSpan(3, classicalLen).ToArray();
         var pqLen = (privateKeyBytes[pqLenOffset] << 8) | privateKeyBytes[pqLenOffset + 1];
+        if (pqLen <= 0 || pqLenOffset + 2 + pqLen > privateKeyBytes.Length)
+            throw new CryptographicException("Truncated hybrid private key: PQ section out of range.");
         var pqPrivate = privateKeyBytes.AsSpan(pqLenOffset + 2, pqLen).ToArray();
         var classical = ECDsa.Create();
         classical.ImportPkcs8PrivateKey(classicalPkcs8, out _);

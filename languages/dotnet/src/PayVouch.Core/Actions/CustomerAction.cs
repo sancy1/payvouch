@@ -19,10 +19,21 @@ public sealed record CustomerAction(
 /// </summary>
 public sealed class ActionOrchestrator
 {
-    /// <summary>Creates a customer action with expiry and resumption token.</summary>
-    public static CustomerAction CreateAction(ActionKind kind, string url, string operationRef, TimeSpan ttl)
+    /// <summary>
+    /// Creates a customer action with expiry and resumption token.
+    /// </summary>
+    /// <param name="kind">The action kind.</param>
+    /// <param name="url">The customer-facing URL (https only).</param>
+    /// <param name="operationRef">The operation this action belongs to.</param>
+    /// <param name="ttl">Time-to-live for the action.</param>
+    /// <param name="allowedHosts">
+    /// Optional host allow-list. When supplied, the URL host must match one of these
+    /// hosts (case-insensitive). When null, only the scheme is checked — callers that
+    /// surface this URL to users SHOULD supply an allow-list to prevent open redirects.
+    /// </param>
+    public static CustomerAction CreateAction(ActionKind kind, string url, string operationRef, TimeSpan ttl, IReadOnlyList<string>? allowedHosts = null)
     {
-        ValidateUrl(url);
+        ValidateUrl(url, allowedHosts);
         return new CustomerAction(
             ActionId: "act_" + Guid.NewGuid().ToString("N"),
             Kind: kind,
@@ -48,8 +59,9 @@ public sealed class ActionOrchestrator
 
     /// <summary>
     /// Open-redirect guard: only https URLs, no javascript:, no data:, no protocol-relative.
+    /// When <paramref name="allowedHosts"/> is supplied, the URL host must be in the list.
     /// </summary>
-    public static void ValidateUrl(string url)
+    public static void ValidateUrl(string url, IReadOnlyList<string>? allowedHosts = null)
     {
         if (string.IsNullOrWhiteSpace(url)) throw new ArgumentException("URL required", nameof(url));
         if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)) throw new ArgumentException("Invalid URL", nameof(url));
@@ -57,5 +69,7 @@ public sealed class ActionOrchestrator
         if (url.Contains("javascript:", StringComparison.OrdinalIgnoreCase)) throw new ArgumentException("javascript: not allowed", nameof(url));
         if (url.Contains("data:", StringComparison.OrdinalIgnoreCase)) throw new ArgumentException("data: not allowed", nameof(url));
         if (url.StartsWith("//", StringComparison.Ordinal)) throw new ArgumentException("Protocol-relative URLs not allowed", nameof(url));
+        if (allowedHosts is not null && !Security.InputLimits.IsAllowedOutbound(url, allowedHosts))
+            throw new ArgumentException("URL host is not in the allow-list", nameof(url));
     }
 }

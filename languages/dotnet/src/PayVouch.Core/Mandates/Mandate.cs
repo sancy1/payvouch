@@ -35,6 +35,7 @@ public static class MandateService
     {
         if (mandate.Revoked) return false;
         if (request.Now > mandate.ExpiresAt) return false;
+        if (request.AmountMinor <= 0) return false;
         if (request.AmountMinor > mandate.MaxPerPaymentMinor) return false;
         if (periodTotalMinor + request.AmountMinor > mandate.MaxPerPeriodMinor) return false;
         if (mandate.AllowedPayee is not null && request.PayeeRef != mandate.AllowedPayee) return false;

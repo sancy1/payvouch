@@ -35,10 +35,18 @@ public class DeviceIntegrationTests
         var intent = DeviceIntegration.CreateIntent("device-1", 10000, "NGN", "payee-1", "session-1", now);
         Assert.True(DeviceIntegration.ConfirmAmount(intent, 10000));
 
-        // Attestation.
-        var token = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
-            System.Text.Encoding.UTF8.GetBytes("device-1" + "android"))).ToLowerInvariant();
-        var attestation = DeviceIntegration.VerifyAttestation("device-1", "android", token);
+        // Attestation: keyed HMAC token verifies; unkeyed/forged tokens do not.
+        var key = System.Text.Encoding.UTF8.GetBytes("test-attestation-key-32bytes!!");
+        var token = DeviceIntegration.CreateAttestationToken("device-1", "android", key);
+        var attestation = DeviceIntegration.VerifyAttestation("device-1", "android", token, key);
         Assert.True(attestation.Attested);
+
+        // Forged token (public hash, no key) must be rejected.
+        var forged = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+            System.Text.Encoding.UTF8.GetBytes("device-1" + "android"))).ToLowerInvariant();
+        Assert.False(DeviceIntegration.VerifyAttestation("device-1", "android", forged, key).Attested);
+        // Wrong key must be rejected.
+        var wrongKey = System.Text.Encoding.UTF8.GetBytes("wrong-attestation-key-32bytes!!!");
+        Assert.False(DeviceIntegration.VerifyAttestation("device-1", "android", token, wrongKey).Attested);
     }
 }

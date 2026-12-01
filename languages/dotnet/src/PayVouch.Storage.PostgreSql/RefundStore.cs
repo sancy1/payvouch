@@ -26,6 +26,7 @@ public sealed class RefundStore
         TenantContext tenant, Guid refundOperationId, Guid originalOperationId, long amountMinor, string currency,
         CancellationToken cancellationToken = default)
     {
+        if (amountMinor <= 0) throw new ArgumentOutOfRangeException(nameof(amountMinor), "refund amount must be positive");
         var refundId = Guid.NewGuid();
         await using var connection = new NpgsqlConnection(_connectionString);
         await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
@@ -125,6 +126,7 @@ public sealed class RefundStore
     /// <summary>Records a dispute with a deadline.</summary>
     public async Task<Guid> RecordDisputeAsync(TenantContext tenant, Guid disputeId, Guid operationId, string providerId, long amountMinor, string currency, string reason, DateTimeOffset deadline, CancellationToken cancellationToken = default)
     {
+        if (amountMinor <= 0) throw new ArgumentOutOfRangeException(nameof(amountMinor), "dispute amount must be positive");
         await using var connection = new NpgsqlConnection(_connectionString);
         await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
         await using var command = new NpgsqlCommand(

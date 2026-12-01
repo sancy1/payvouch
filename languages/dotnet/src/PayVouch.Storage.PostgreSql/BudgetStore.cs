@@ -16,6 +16,7 @@ public sealed class BudgetStore
 
     public async Task<Guid> CreateBudgetAsync(TenantContext tenant, Guid budgetId, long limitMinor, string currency, TimeSpan window, CancellationToken cancellationToken = default)
     {
+        if (limitMinor < 0) throw new ArgumentOutOfRangeException(nameof(limitMinor), "budget limit must not be negative");
         await using var connection = new NpgsqlConnection(_connectionString);
         await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
         await using var command = new NpgsqlCommand(
@@ -35,7 +36,8 @@ public sealed class BudgetStore
     /// or null if remaining is less than amount. Atomic under concurrency.
     /// </summary>
     public async Task<Guid?> ReserveAsync(TenantContext tenant, Guid budgetId, Guid operationId, long amountMinor, CancellationToken cancellationToken = default)
-    {
+    {if (amountMinor <= 0) throw new ArgumentOutOfRangeException(nameof(amountMinor), "reservation amount must be positive");
+        
         var reservationId = Guid.NewGuid();
         await using var connection = new NpgsqlConnection(_connectionString);
         await connection.OpenAsync(cancellationToken).ConfigureAwait(false);

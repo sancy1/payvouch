@@ -39,7 +39,7 @@ public sealed class PayVouchFacade
         var reservation = await _idempotency.ReserveAsync(tenant, idemKey, fingerprint, intent.IntentId, intent.Version, cancellationToken).ConfigureAwait(false);
 
         if (reservation.Kind == ReservationKind.Mismatch)
-            throw new InvalidOperationException("Idempotency key reused with different content (422).");
+            throw new IdempotencyMismatchException();
         if (reservation.Kind == ReservationKind.Replay)
         {
             var existing = await _operations.GetOperationStateAsync(tenant, reservation.OperationId!.Value, cancellationToken).ConfigureAwait(false);

@@ -71,7 +71,8 @@ public sealed class PaymentSafePipeline
                 SamplingDuration = o.BreakerSamplingDuration,
                 MinimumThroughput = o.BreakerFailureThreshold,
                 BreakDuration = o.BreakerBreakDuration,
-                ShouldHandle = new PredicateBuilder().Handle<Exception>(),
+                // Cancellations are caller-initiated, not provider failures — never trip the breaker.
+                ShouldHandle = new PredicateBuilder().Handle<Exception>(ex => ex is not OperationCanceledException),
             })
             .AddTimeout(new TimeoutStrategyOptions { Timeout = o.WriteTimeout })
             .Build();
@@ -88,14 +89,16 @@ public sealed class PaymentSafePipeline
                 SamplingDuration = o.BreakerSamplingDuration,
                 MinimumThroughput = o.BreakerFailureThreshold,
                 BreakDuration = o.BreakerBreakDuration,
-                ShouldHandle = new PredicateBuilder().Handle<Exception>(),
+                // Cancellations are caller-initiated, not provider failures — never trip the breaker.
+                ShouldHandle = new PredicateBuilder().Handle<Exception>(ex => ex is not OperationCanceledException),
             })
             .AddRetry(new RetryStrategyOptions
             {
                 MaxRetryAttempts = o.ReadRetryMaxAttempts,
                 BackoffType = DelayBackoffType.Exponential,
                 Delay = o.ReadRetryBaseDelay,
-                ShouldHandle = new PredicateBuilder().Handle<Exception>(),
+                // Do not retry cancellations (timeout is handled by the timeout strategy).
+                ShouldHandle = new PredicateBuilder().Handle<Exception>(ex => ex is not OperationCanceledException),
             })
             .AddTimeout(new TimeoutStrategyOptions { Timeout = o.ReadTimeout })
             .Build();

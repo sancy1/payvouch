@@ -35,15 +35,37 @@ public static class DeviceIntegration
             Attested: false);
     }
 
-    /// <summary>Verifies platform attestation.</summary>
-    public static AttestationResult VerifyAttestation(string deviceId, string platform, string? attestationToken)
+    /// <summary>
+    /// Creates an attestation token for a device+platform pair. The token is an
+    /// HMAC-SHA256 over a length-prefixed <c>deviceId</c>/<c>platform</c> pair keyed with a server-side secret, so it
+    /// cannot be forged without the key. The key must be provisioned out-of-band
+    /// (e.g. KMS); it is never derived from public data.
+    /// </summary>
+    public static string CreateAttestationToken(string deviceId, string platform, byte[] attestationKey)
+    {
+        if (attestationKey.Length == 0) throw new ArgumentException("attestation key must not be empty", nameof(attestationKey));
+        var canonical = $"{deviceId.Length}:{deviceId}{platform.Length}:{platform}";
+        return Convert.ToHexString(System.Security.Cryptography.HMACSHA256.HashData(
+            attestationKey, System.Text.Encoding.UTF8.GetBytes(canonical))).ToLowerInvariant();
+    }
+
+    /// <summary>
+    /// Verifies platform attestation. The token must be an HMAC-SHA256 produced by
+    /// <see cref="CreateAttestationToken"/> with the same server-side key. Comparison
+    /// is constant-time. An unkeyed hash of public fields would be forgeable and is
+    /// therefore not accepted.
+    /// </summary>
+    public static AttestationResult VerifyAttestation(string deviceId, string platform, string? attestationToken, byte[] attestationKey)
     {
         if (string.IsNullOrEmpty(attestationToken))
             return new AttestationResult(false, platform, "missing token");
-        // Simplified: token must match device ID hash.
-        var expected = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
-            System.Text.Encoding.UTF8.GetBytes(deviceId + platform))).ToLowerInvariant();
-        if (attestationToken != expected)
+        if (attestationKey.Length == 0)
+            return new AttestationResult(false, platform, "no attestation key configured");
+        var expected = CreateAttestationToken(deviceId, platform, attestationKey);
+        var providedBytes = System.Text.Encoding.UTF8.GetBytes(attestationToken);
+        var expectedBytes = System.Text.Encoding.UTF8.GetBytes(expected);
+        if (providedBytes.Length != expectedBytes.Length ||
+            !System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(providedBytes, expectedBytes))
             return new AttestationResult(false, platform, "invalid token");
         return new AttestationResult(true, platform, null);
     }

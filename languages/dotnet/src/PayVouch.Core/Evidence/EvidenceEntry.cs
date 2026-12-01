@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
 
 namespace PayVouch.Core.Evidence;
 
@@ -47,6 +48,13 @@ public sealed record EvidenceEntry(
         DateTimeOffset occurredAt, DateTimeOffset recordedAt,
         string redactedPayload, string prevHash)
     {
+        // The payload is embedded raw into the canonical form; it must be a single
+        // well-formed JSON value or a crafted payload could inject fields (e.g.
+        // break out of the object and forge prev_hash). Reject anything else.
+        if (!IsWellFormedJson(redactedPayload))
+            throw new ArgumentException("redactedPayload must be a single well-formed JSON value", nameof(redactedPayload));
+        if (prevHash != GenesisHash && !IsLowerHex(prevHash, 64))
+            throw new ArgumentException("prevHash must be 64 lowercase hex chars or the genesis hash", nameof(prevHash));
         // PostgreSQL timestamptz has microsecond precision; truncate so the hash survives a DB round-trip.
         occurredAt = TruncateToMicroseconds(occurredAt);
         recordedAt = TruncateToMicroseconds(recordedAt);
@@ -54,6 +62,28 @@ public sealed record EvidenceEntry(
             redactedPayload, prevHash, string.Empty);
         var hash = ComputeHash(prevHash, draft.CanonicalWithoutHash());
         return draft with { EntryHash = hash };
+    }
+
+    private static bool IsWellFormedJson(string payload)
+    {
+        if (string.IsNullOrEmpty(payload)) return false;
+        try
+        {
+            using var doc = JsonDocument.Parse(payload);
+            return true;
+        }
+        catch (JsonException)
+        {
+            return false;
+        }
+    }
+
+    private static bool IsLowerHex(string value, int length)
+    {
+        if (value.Length != length) return false;
+        foreach (var c in value)
+            if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))) return false;
+        return true;
     }
 
     private static DateTimeOffset TruncateToMicroseconds(DateTimeOffset value)

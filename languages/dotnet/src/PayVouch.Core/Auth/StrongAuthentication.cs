@@ -28,24 +28,37 @@ public sealed record WebAuthnResult(bool Success, string? CredentialId, string? 
 /// </summary>
 public static class StepUpPolicy
 {
-    /// <summary>Requires step-up for amounts above threshold or sensitive operations.</summary>
-    public static bool RequiresStepUp(long amountMinor, bool isSensitiveOperation)
+    /// <summary>
+    /// Requires step-up for amounts above threshold or sensitive operations.
+    /// The threshold is 500 major units of the given currency (minor units are derived
+    /// from the ISO 4217 exponent), so it is not off by orders of magnitude across
+    /// currencies. Pass <paramref name="currency"/> for accurate conversion; when null,
+    /// exponent 2 is assumed (backward compatible).
+    /// </summary>
+    public static bool RequiresStepUp(long amountMinor, bool isSensitiveOperation, string? currency = null)
     {
-        const long StepUpThreshold = 50000; // 500.00 in minor units
-        return amountMinor > StepUpThreshold || isSensitiveOperation;
+        var thresholdMinor = CurrencyUnits.ToMinorUnits(500m, currency);
+        return amountMinor > thresholdMinor || isSensitiveOperation;
     }
 
     /// <summary>
     /// Orchestrates step-up: if required, runs the challenge; failed challenge never reaches provider.
     /// </summary>
+    /// <param name="identityProvider">The identity provider.</param>
+    /// <param name="userRef">The user reference.</param>
+    /// <param name="amountMinor">The amount in minor units.</param>
+    /// <param name="isSensitiveOperation">Whether the operation is sensitive.</param>
+    /// <param name="currency">Optional ISO 4217 currency code for threshold conversion.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
     public static async Task<AuthResult> OrchestrateStepUpAsync(
         IIdentityProvider identityProvider,
         string userRef,
         long amountMinor,
         bool isSensitiveOperation,
+        string? currency = null,
         CancellationToken cancellationToken = default)
     {
-        if (!RequiresStepUp(amountMinor, isSensitiveOperation))
+        if (!RequiresStepUp(amountMinor, isSensitiveOperation, currency))
             return new AuthResult(true, "none", null, null);
 
         var result = await identityProvider.StepUpAsync(userRef, "stepup-" + Guid.NewGuid().ToString("N"), cancellationToken).ConfigureAwait(false);

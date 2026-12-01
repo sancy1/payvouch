@@ -49,7 +49,7 @@ public sealed class PaystackTerminalClient
     /// <summary>Checks terminal presence. Returns (online, available) or null on error.</summary>
     public async Task<(bool Online, bool Available)?> CheckPresenceAsync(string terminalId, CancellationToken ct = default)
     {
-        using var response = await _http.GetAsync($"terminal/{terminalId}/presence", ct).ConfigureAwait(false);
+        using var response = await _http.GetAsync($"terminal/{Uri.EscapeDataString(terminalId)}/presence", ct).ConfigureAwait(false);
         if (!response.IsSuccessStatusCode) return null;
         using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false));
         var data = doc.RootElement.GetProperty("data");
@@ -66,7 +66,7 @@ public sealed class PaystackTerminalClient
             action = "process",
             data = new { id = paymentRequestId, reference = offlineReference },
         };
-        using var response = await _http.PostAsJsonAsync($"terminal/{terminalId}/event", body, JsonOptions, ct).ConfigureAwait(false);
+        using var response = await _http.PostAsJsonAsync($"terminal/{Uri.EscapeDataString(terminalId)}/event", body, JsonOptions, ct).ConfigureAwait(false);
         if (!response.IsSuccessStatusCode) return null;
         using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false));
         return doc.RootElement.GetProperty("data").GetProperty("id").GetString();
@@ -75,7 +75,7 @@ public sealed class PaystackTerminalClient
     /// <summary>Checks event delivery status. Returns delivered or null.</summary>
     public async Task<bool?> CheckEventStatusAsync(string terminalId, string eventId, CancellationToken ct = default)
     {
-        using var response = await _http.GetAsync($"terminal/{terminalId}/event/{eventId}", ct).ConfigureAwait(false);
+        using var response = await _http.GetAsync($"terminal/{Uri.EscapeDataString(terminalId)}/event/{Uri.EscapeDataString(eventId)}", ct).ConfigureAwait(false);
         if (!response.IsSuccessStatusCode) return null;
         using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct).ConfigureAwait(false));
         return doc.RootElement.GetProperty("data").GetProperty("delivered").GetBoolean();

@@ -28,6 +28,7 @@ public sealed class UncertaintyBudget
     /// <summary>Reserves budget for a payment.</summary>
     public bool Reserve(string mandateId, long amountMinor)
     {
+        if (amountMinor <= 0) return false;
         if (!_budgets.TryGetValue(mandateId, out var state)) return false;
         if (state.ReservedMinor + state.SpentMinor + state.UnresolvedMinor + amountMinor > state.LimitMinor) return false;
         _budgets[mandateId] = state with { ReservedMinor = state.ReservedMinor + amountMinor };

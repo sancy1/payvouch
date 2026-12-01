@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Npgsql;
 using PayVouch.Core.Permits;
 using PayVouch.Core.Providers;
@@ -39,7 +40,7 @@ public sealed class PermitStore
         command.Parameters.AddWithValue("o", operationId);
         command.Parameters.AddWithValue("d", intentDigest);
         command.Parameters.AddWithValue("pr", providerId);
-        command.Parameters.AddWithValue("e", $"{{\"kind\":\"{evidenceKind}\",\"ref\":\"{evidenceRef}\"}}");
+        command.Parameters.AddWithValue("e", JsonSerializer.Serialize(new { kind = evidenceKind.ToString(), @ref = evidenceRef }));
         command.Parameters.AddWithValue("x", expiresAt);
         command.Parameters.AddWithValue("a", amountMinor);
         command.Parameters.AddWithValue("c", currency);

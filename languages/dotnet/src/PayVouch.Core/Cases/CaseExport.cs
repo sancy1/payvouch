@@ -58,17 +58,43 @@ public static class CaseExport
         return JsonSerializer.Serialize(redacted, JsonOptions);
     }
 
-    /// <summary>Exports a case as redacted CSV.</summary>
+    /// <summary>Exports a case as redacted CSV. Fields are quoted and formula-injection-safe.</summary>
     public static string ExportCsv(CaseRecord record, IReadOnlyList<TimelineEntry> timeline)
     {
         var sb = new StringBuilder();
         sb.AppendLine("CaseId,OperationRef,Type,OpenedAt,Deadline,Status");
-        sb.AppendLine(CultureInfo.InvariantCulture, $"{record.CaseId},{record.OperationRef},{record.Type},{record.OpenedAt:O},{record.Deadline:O},{record.Status}");
+        sb.AppendLine(string.Join(',',
+            CsvField(record.CaseId), CsvField(record.OperationRef), CsvField(record.Type),
+            CsvField(record.OpenedAt.ToString("O", CultureInfo.InvariantCulture)),
+            CsvField(record.Deadline?.ToString("O", CultureInfo.InvariantCulture) ?? string.Empty),
+            CsvField(record.Status)));
         sb.AppendLine();
         sb.AppendLine("At,Event,Detail");
         foreach (var t in timeline)
-            sb.AppendLine(CultureInfo.InvariantCulture, $"{t.At:O},{t.Event},{Redact(t.Detail)}");
+            sb.AppendLine(string.Join(',',
+                CsvField(t.At.ToString("O", CultureInfo.InvariantCulture)),
+                CsvField(t.Event),
+                CsvField(Redact(t.Detail))));
         return sb.ToString();
+    }
+
+    private static readonly System.Buffers.SearchValues<char> CsvDelimiters =
+        System.Buffers.SearchValues.Create(",\"\n\r");
+
+    /// <summary>
+    /// Escapes a CSV field: quotes when it contains a delimiter, quote or newline, and
+    /// prefixes a leading apostrophe when it starts with a spreadsheet formula trigger
+    /// (=, +, -, @, tab) to prevent CSV/formula injection.
+    /// </summary>
+    private static string CsvField(string? value)
+    {
+        if (string.IsNullOrEmpty(value)) return string.Empty;
+        var v = value;
+        if (v[0] is '=' or '+' or '-' or '@' or '\t')
+            v = "'" + v;
+        if (v.AsSpan().IndexOfAny(CsvDelimiters) >= 0)
+            v = "\"" + v.Replace("\"", "\"\"") + "\"";
+        return v;
     }
 
     /// <summary>Redacts sensitive data.</summary>

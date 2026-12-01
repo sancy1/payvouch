@@ -1,6 +1,7 @@
 ﻿using System.Reflection;
 using Npgsql;
 using PayVouch.Core.Execution;
+using PayVouch.Core.Idempotency;
 using PayVouch.Core.Intents;
 using PayVouch.Core.Providers;
 using PayVouch.Core.Storage;
@@ -120,6 +121,6 @@ public class FacadeTests : IAsyncLifetime
         await facade.ChargeAsync(tenant, "order-1", intent1, adapter);
 
         var intent2 = PaymentIntent.Create(tenantId, MoneyAmount.Of(20000, "NGN"), "payer-1", "shop-1", "order-2", ["card"]);
-        await Assert.ThrowsAsync<InvalidOperationException>(() => facade.ChargeAsync(tenant, "order-1", intent2, adapter));
+        await Assert.ThrowsAsync<IdempotencyMismatchException>(() => facade.ChargeAsync(tenant, "order-1", intent2, adapter));
     }
 }

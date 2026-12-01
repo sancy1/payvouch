@@ -21,12 +21,16 @@ public sealed record StatusFeed(string Asset, string Status, DateTimeOffset Time
 /// </summary>
 public static class StablecoinPolicy
 {
-    /// <summary>Default allow-list.</summary>
+    /// <summary>
+    /// Default allow-list. Review dates are FIXED calendar dates, not rolling
+    /// <c>UtcNow + 365d</c> — a rolling date would never expire. Entries past their
+    /// review date are refused by <see cref="IsAllowed"/> until re-reviewed.
+    /// </summary>
     public static IReadOnlyList<StablecoinEntry> DefaultAllowList => new List<StablecoinEntry>
     {
-        new("USDC", "Circle", "ethereum", true, DateTimeOffset.UtcNow.AddDays(365), true),
-        new("USDT", "Tether", "ethereum", true, DateTimeOffset.UtcNow.AddDays(365), true),
-        new("DAI", "MakerDAO", "ethereum", false, DateTimeOffset.UtcNow.AddDays(365), true),
+        new("USDC", "Circle", "ethereum", true, new DateTimeOffset(2027, 1, 1, 0, 0, 0, TimeSpan.Zero), true),
+        new("USDT", "Tether", "ethereum", true, new DateTimeOffset(2027, 1, 1, 0, 0, 0, TimeSpan.Zero), true),
+        new("DAI", "MakerDAO", "ethereum", false, new DateTimeOffset(2027, 1, 1, 0, 0, 0, TimeSpan.Zero), true),
     };
 
     /// <summary>Checks if a stablecoin is allowed based on policy.</summary>

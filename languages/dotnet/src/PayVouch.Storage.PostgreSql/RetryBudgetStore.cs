@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Npgsql;
 using PayVouch.Core.Declines;
 using PayVouch.Core.Evidence;
@@ -36,7 +37,7 @@ public sealed class RetryBudgetStore
         var windowSeconds = (window ?? DefaultWindow).TotalSeconds;
         var consumed = await ConsumeBudgetAsync(tenant, operationId, maxAttempts, windowSeconds, cancellationToken).ConfigureAwait(false);
         await _evidence.AppendAsync(tenant, consumed ? "retry_budget.consumed" : "retry_budget.exhausted",
-            $"{{\"operation_id\":\"{operationId}\",\"max_attempts\":{maxAttempts}}}",
+            JsonSerializer.Serialize(new { operation_id = operationId, max_attempts = maxAttempts }),
             cancellationToken: cancellationToken).ConfigureAwait(false);
         return consumed;
     }
@@ -94,14 +95,14 @@ public sealed class RetryBudgetStore
         if (!classification.MayRetry)
         {
             await _evidence.AppendAsync(tenant, "decline.decision",
-                $"{{\"operation_id\":\"{operationId}\",\"class\":\"{classification.Class}\",\"may_retry\":false,\"reason\":\"{classification.Reason}\"}}",
+                JsonSerializer.Serialize(new { operation_id = operationId, @class = classification.Class, may_retry = false, reason = classification.Reason }),
                 cancellationToken: cancellationToken).ConfigureAwait(false);
             return new RetryDecision(false, classification, "decline class does not allow retry");
         }
 
         var consumed = await TryConsumeAsync(tenant, operationId, maxAttempts, window, cancellationToken).ConfigureAwait(false);
         await _evidence.AppendAsync(tenant, "decline.decision",
-            $"{{\"operation_id\":\"{operationId}\",\"class\":\"{classification.Class}\",\"may_retry\":{consumed.ToString().ToLowerInvariant()},\"reason\":\"{classification.Reason}\"}}",
+            JsonSerializer.Serialize(new { operation_id = operationId, @class = classification.Class, may_retry = consumed, reason = classification.Reason }),
             cancellationToken: cancellationToken).ConfigureAwait(false);
         return new RetryDecision(consumed, classification, consumed ? "retry scheduled within budget" : "retry budget exhausted");
     }

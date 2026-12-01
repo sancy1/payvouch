@@ -36,10 +36,26 @@ public sealed record AuthorizationApproval(
 public static class TransactionAuthorization
 {
     /// <summary>Computes the intent digest from bound fields.</summary>
+    /// <remarks>
+    /// Fields are length-prefixed (<c>len:value</c>) so no field content can forge a
+    /// delimiter collision. A pipe-joined canonical form would let <c>PayeeRef="a|b"</c>
+    /// collide with <c>PayeeRef="a", MerchantRef="b|..."</c>.
+    /// </remarks>
     public static string ComputeDigest(AuthorizationBinding binding)
     {
-        var canonical = $"{binding.AmountMinor}|{binding.Currency}|{binding.PayeeRef}|{binding.MerchantRef}|{binding.OperationRef}";
-        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(canonical))).ToLowerInvariant();
+        var sb = new StringBuilder();
+        AppendField(sb, binding.AmountMinor.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        AppendField(sb, binding.Currency);
+        AppendField(sb, binding.PayeeRef);
+        AppendField(sb, binding.MerchantRef);
+        AppendField(sb, binding.OperationRef);
+        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(sb.ToString()))).ToLowerInvariant();
+    }
+
+    private static void AppendField(StringBuilder sb, string value)
+    {
+        var bytes = Encoding.UTF8.GetByteCount(value);
+        sb.Append(bytes).Append(':').Append(value).Append(';');
     }
 
     /// <summary>Creates a challenge from the intent digest and a single-use nonce.</summary>

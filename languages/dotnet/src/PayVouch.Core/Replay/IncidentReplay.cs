@@ -49,11 +49,17 @@ public static class IncidentReplay
         return scenario.Events.OrderBy(e => e.At).ToList();
     }
 
-    /// <summary>Redacts sensitive data.</summary>
+    /// <summary>Redacts sensitive data: emails, card/long numbers, IBAN-like strings, names.</summary>
     private static string Redact(string data)
     {
-        // Mask account numbers, names, and IDs.
+        // Emails.
+        data = Regex.Replace(data, @"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "[EMAIL]");
+        // Card-like and long digit runs (account numbers, phone numbers, IDs).
+        data = Regex.Replace(data, @"\b\d{4}[ -]?\d{4}[ -]?\d{4}[ -]?\d{4}\b", "[CARD]");
         data = Regex.Replace(data, @"\b\d{10,}\b", "****");
+        // IBAN-like: two letters followed by digits.
+        data = Regex.Replace(data, @"\b[A-Z]{2}\d{2}[A-Z0-9]{10,}\b", "[IBAN]");
+        // Capitalized name pairs (best-effort; not a substitute for a real PII pipeline).
         data = Regex.Replace(data, @"\b[A-Z][a-z]+ [A-Z][a-z]+\b", "[NAME]");
         return data;
     }

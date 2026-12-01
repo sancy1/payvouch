@@ -28,6 +28,7 @@ public sealed class FuseStore
         FuseLimits? limits = null, CancellationToken cancellationToken = default)
     {
         var l = limits ?? DefaultLimits;
+        if (amountMinor <= 0) throw new ArgumentOutOfRangeException(nameof(amountMinor), "fuse amount must be positive");
         await using var connection = new NpgsqlConnection(_connectionString);
         await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);

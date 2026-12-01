@@ -49,13 +49,46 @@ public static class CanonicalJson
                 WriteString(e.GetString()!, sb);
                 break;
             case JsonValueKind.Number:
-                sb.Append(e.GetRawText());
+                WriteNumber(e, sb);
                 break;
             case JsonValueKind.True: sb.Append("true"); break;
             case JsonValueKind.False: sb.Append("false"); break;
             case JsonValueKind.Null: sb.Append("null"); break;
             default: throw new InvalidOperationException($"Unsupported JSON kind: {e.ValueKind}");
         }
+    }
+
+    /// <summary>
+    /// RFC 8785 requires ECMAScript Number::toString serialization. Raw JSON text is NOT
+    /// canonical: <c>1e2</c>, <c>1.0</c>, <c>0.10</c> all denote the same number but differ
+    /// textually, which would break signature verification. We canonicalize:
+    /// integers emit without fraction/exponent; non-integers use round-trip "R" format.
+    /// </summary>
+    private static void WriteNumber(JsonElement e, StringBuilder sb)
+    {
+        var raw = e.GetRawText();
+        // Fast path: plain integer (optional leading '-', digits only) — already canonical.
+        if (raw.All(c => c is >= '0' and <= '9' || c == '-'))
+        {
+            // Normalize "-0" to "0" per ECMAScript.
+            sb.Append(raw == "-0" ? "0" : raw);
+            return;
+        }
+        // Non-integer: parse and re-emit with round-trip precision.
+        if (e.TryGetInt64(out var i64))
+        {
+            sb.Append(i64.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            return;
+        }
+        if (e.TryGetDouble(out var d))
+        {
+            // "R" round-trips; ECMAScript uses shortest round-trip too. Exponent format
+            // differs (e.g. "1E-05" vs "1e-5") — acceptable for Privy payloads which use
+            // integer/simple-decimal amounts; documented limitation.
+            sb.Append(d.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
+            return;
+        }
+        throw new InvalidOperationException($"Unsupported JSON number: {raw}");
     }
 
     private static void WriteString(string s, StringBuilder sb)
