@@ -2,16 +2,20 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
   <modelVersion>4.0.0</modelVersion>
   <artifactId>payvouch-parent</artifactId>
-  <groupId>dev.payvouch</groupId>
-  <version>0.0.0-SNAPSHOT</version>
+  <groupId>io.github.sancy1</groupId>
+  <version>0.1.0</version>
   <packaging>pom</packaging>
   <modules>
     <module>payvouch-core</module>
+    <module>payvouch-providers</module>
     <module>payvouch-storage-postgres</module>
     <module>payvouch-testing</module>
     <module>payvouch-provider-paystack</module>
+    <module>payvouch-provider-privy</module>
     <module>payvouch-webhooks</module>
     <module>payvouch-spring-boot-starter</module>
+    <module>examples/sample-shop</module>
+    <module>examples/third-party-adapter-example</module>
   </modules>
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
@@ -20,6 +24,7 @@
   <dependencyManagement>
     <dependencies>
       <dependency><groupId>org.junit</groupId><artifactId>junit-bom</artifactId><version>5.11.4</version><type>pom</type><scope>import</scope></dependency>
+      <dependency><groupId>com.fasterxml.jackson</groupId><artifactId>jackson-bom</artifactId><version>2.18.2</version><type>pom</type><scope>import</scope></dependency>
     </dependencies>
   </dependencyManagement>
   <build>
@@ -31,7 +36,73 @@
         <plugin><artifactId>maven-javadoc-plugin</artifactId><version>3.11.2</version>
           <configuration><doclint>none</doclint><failOnError>false</failOnError></configuration>
         </plugin>
+        <plugin><artifactId>maven-source-plugin</artifactId><version>3.3.1</version></plugin>
+        <plugin><artifactId>maven-gpg-plugin</artifactId><version>3.2.7</version></plugin>
       </plugins>
     </pluginManagement>
+    <plugins>
+      <!-- Javadoc is the single source of truth for API docs, generated on every build
+           like the C# XML documentation file. Output: target/site/apidocs per module;
+           aggregate with `mvn javadoc:aggregate` at the root. -->
+      <plugin>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>javadoc</id>
+            <phase>package</phase>
+            <goals><goal>javadoc</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
   </build>
+  <profiles>
+    <!-- Maven Central release: mvn -Prelease deploy.
+         Requires: GPG key in ~/.m2/settings.xml, Sonatype account for dev.payvouch,
+         version set to a non-SNAPSHOT release (e.g. 0.1.0). -->
+    <profile>
+      <id>release</id>
+      <build>
+        <plugins>
+          <plugin>
+            <artifactId>maven-source-plugin</artifactId>
+            <executions>
+              <execution><id>attach-sources</id><goals><goal>jar-no-fork</goal></goals></execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <artifactId>maven-javadoc-plugin</artifactId>
+            <executions>
+              <execution><id>attach-javadocs</id><goals><goal>jar</goal></goals></execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <executions>
+              <execution><id>sign-artifacts</id><phase>verify</phase><goals><goal>sign</goal></goals></execution>
+            </executions>
+            <configuration>
+              <gpgArguments>
+                <arg>--pinentry-mode</arg>
+                <arg>loopback</arg>
+              </gpgArguments>
+            </configuration>
+          </plugin>
+          <!-- Maven Central Portal publishing — same plugin/route as the previous
+               io.github.sancy1 deployments. Requires server id "central" in
+               ~/.m2/settings.xml (Central Portal user token). -->
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>0.9.0</version>
+            <extensions>true</extensions>
+            <configuration>
+              <publishingServerId>central</publishingServerId>
+              <autoPublish>true</autoPublish>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

@@ -1,10 +1,10 @@
-Ôªø<div align="center">
+<div align="center">
 
 # PayVouch
 
 **An embedded payment-safety library. One operation, one identity, honest outcomes.**
 
-Works with any payment provider ¬∑ Runs inside your application ¬∑ Five languages
+Works with any payment provider ∑ Runs inside your application ∑ Five languages
 
 ![Status](https://img.shields.io/badge/status-v0.1.0%20developer%20preview-blue)
 ![Version](https://img.shields.io/badge/version-0.1.0-green)
@@ -12,12 +12,12 @@ Works with any payment provider ¬∑ Runs inside your application ¬∑ Five language
 ![Database](https://img.shields.io/badge/database-PostgreSQL-336791)
 ![Tests](https://img.shields.io/badge/tests-445%20passing-brightgreen)
 
-[Start here](START_HERE.md) ¬∑ [Quick start](#quick-start) ¬∑ [Add a provider](docs/provider-adapter-guide.md) ¬∑ [Roadmap](#roadmap) ¬∑ [Contributing](CONTRIBUTING.md)
+[Start here](START_HERE.md) ∑ [Quick start](#quick-start) ∑ [Add a provider](docs/provider-adapter-guide.md) ∑ [Roadmap](#roadmap) ∑ [Contributing](CONTRIBUTING.md)
 
 </div>
 
 > [!WARNING]
-> **Developer preview ‚Äî not production-certified.** The C# implementation passes 445 tests and is verified against the Paystack sandbox and Privy signing sandbox. It has **not** been validated with live money, independently security-reviewed, or certified for production payment processing. See [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md) for the honest gap list.
+> **Developer preview ó not production-certified.** The C# implementation passes 445 tests and is verified against the Paystack sandbox and Privy signing sandbox. It has **not** been validated with live money, independently security-reviewed, or certified for production payment processing. See [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md) for the honest gap list.
 
 ---
 
@@ -53,24 +53,24 @@ Teams usually rebuild these protections in each project. PayVouch provides them 
 
 | Capability | Behaviour | Status |
 |---|---|:---:|
-| **Exact money** | Integer minor units with a currency. Never floating point | ‚úÖ C# |
-| **Durable idempotency** | A repeated request returns the same operation | ‚úÖ C# |
-| **Honest outcomes** | Succeeded, rejected, action required or **unknown** | ‚úÖ C# |
-| **Resolution and recovery** | Unknown payments are checked or sent to a person; crashes never charge again | ‚úÖ C# |
-| **Safe webhooks** | Verified on raw bytes, deduplicated and confirmed with the provider | ‚úÖ C# |
-| **Tenant isolation** | Tenant ID is part of every key and query | ‚úÖ C# |
-| **Append-only ledger** | Corrections are new entries, never edits | ‚úÖ C# |
-| **Paystack adapter** | Charge, verify, webhook ‚Äî sandbox-verified 2026-11-29 | ‚úÖ C# |
-| **Privy custody adapter** | Wallet signing + quorum co-signing ‚Äî sandbox-verified | ‚úÖ C# |
-| **Fake provider + simulator** | Full safety-engine testing with zero credentials | ‚úÖ C# |
-| **Public conformance suite** | `PayVouch.Conformance` ‚Äî third parties test their own adapters | ‚úÖ C# |
-| **Permit-gated retries** | No second attempt without proof the first cannot succeed | ‚úÖ C# |
-| **Refunds, disputes, reconciliation** | Append-only double entry; refunds never exceed captured | ‚úÖ C# |
-| **Multi-tenant, approvals, routing** | Isolation, bound approval and safe failover | ‚úÖ C# |
-| **Risk, cases and evidence** | Explainable decisions and portable records | ‚úÖ C# |
-| **Extensions** | Mobile/terminal, on-chain, stablecoin, custody signing | ‚úÖ C# |
+| **Exact money** | Integer minor units with a currency. Never floating point | ? C# |
+| **Durable idempotency** | A repeated request returns the same operation | ? C# |
+| **Honest outcomes** | Succeeded, rejected, action required or **unknown** | ? C# |
+| **Resolution and recovery** | Unknown payments are checked or sent to a person; crashes never charge again | ? C# |
+| **Safe webhooks** | Verified on raw bytes, deduplicated and confirmed with the provider | ? C# |
+| **Tenant isolation** | Tenant ID is part of every key and query | ? C# |
+| **Append-only ledger** | Corrections are new entries, never edits | ? C# |
+| **Paystack adapter** | Charge, verify, webhook ó sandbox-verified 2026-11-29 | ? C# |
+| **Privy custody adapter** | Wallet signing + quorum co-signing ó sandbox-verified | ? C# |
+| **Fake provider + simulator** | Full safety-engine testing with zero credentials | ? C# |
+| **Public conformance suite** | `PayVouch.Conformance` ó third parties test their own adapters | ? C# |
+| **Permit-gated retries** | No second attempt without proof the first cannot succeed | ? C# |
+| **Refunds, disputes, reconciliation** | Append-only double entry; refunds never exceed captured | ? C# |
+| **Multi-tenant, approvals, routing** | Isolation, bound approval and safe failover | ? C# |
+| **Risk, cases and evidence** | Explainable decisions and portable records | ? C# |
+| **Extensions** | Mobile/terminal, on-chain, stablecoin, custody signing | ? C# |
 
-> All rows above are implemented and covered by the 445-test suite with phase-gate evidence in `docs/delivery/gates/`. Gates were self-reviewed ‚Äî see [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md) for what independent review is still required.
+> All rows above are implemented and covered by the 445-test suite with phase-gate evidence in `docs/delivery/gates/`. Gates were self-reviewed ó see [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md) for what independent review is still required.
 
 ### What it is not
 
@@ -128,7 +128,7 @@ The full table, including permitted retries from Phase 2, is in [specification/l
 
 No payment provider is built in or required. You can build and test the whole library **without opening an account anywhere**, using the fake provider and simulator in `PayVouch.Testing`.
 
-To connect a real provider, write or install an adapter ‚Äî PayVouch Core is never modified:
+To connect a real provider, write or install an adapter ó PayVouch Core is never modified:
 
 | Support level | Meaning |
 |---|---|
@@ -146,13 +146,15 @@ Each folder has its own build, tests, version and CI workflow. Choose the one yo
 
 | Language | Folder | Published package | Requires | Plan order | Status |
 |---|---|---|---|---|:---:|
-| C# / .NET | [languages/dotnet](languages/dotnet/README.md) | [NuGet: PayVouch.*](https://www.nuget.org/packages/PayVouch.Core/) | .NET 10 SDK | 1st, reference | ‚úÖ v0.1.0 |
-| Java | [languages/java](languages/java/README.md) | ‚Äî not yet published | JDK 21, Maven 3.9 | 2nd | Skeleton |
-| Python | [languages/python](languages/python/README.md) | ‚Äî not yet published | Python 3.11+ | 3rd | Skeleton |
-| TypeScript | [languages/typescript](languages/typescript/README.md) | ‚Äî not yet published | Node.js 22+ | On demand | Skeleton |
-| Go | [languages/go](languages/go/README.md) | ‚Äî not yet published | Go 1.24+ | On demand | Skeleton |
+| C# / .NET | [languages/dotnet](languages/dotnet/README.md) | [NuGet: PayVouch.*](https://www.nuget.org/packages/PayVouch.Core/) | .NET 10 SDK | 1st, reference | ? v0.1.0 |
+| Java | [languages/java](languages/java/README.md) | [Maven Central: io.github.sancy1](https://central.sonatype.com/artifact/io.github.sancy1/payvouch-core) | JDK 21, Maven 3.9 | 2nd | ? v0.1.0 |
+| Python | [languages/python](languages/python/README.md) | ó not yet published | Python 3.11+ | 3rd | Skeleton |
+| TypeScript | [languages/typescript](languages/typescript/README.md) | ó not yet published | Node.js 22+ | On demand | Skeleton |
+| Go | [languages/go](languages/go/README.md) | ó not yet published | Go 1.24+ | On demand | Skeleton |
 
-**C# packages on NuGet** (latest): [PayVouch.Core](https://www.nuget.org/packages/PayVouch.Core/) ¬∑ [PayVouch.Providers](https://www.nuget.org/packages/PayVouch.Providers/) ¬∑ [PayVouch.Providers.Paystack](https://www.nuget.org/packages/PayVouch.Providers.Paystack/) ¬∑ [PayVouch.Providers.Privy](https://www.nuget.org/packages/PayVouch.Providers.Privy/) ¬∑ [PayVouch.Storage.PostgreSql](https://www.nuget.org/packages/PayVouch.Storage.PostgreSql/) ¬∑ [PayVouch.AspNetCore](https://www.nuget.org/packages/PayVouch.AspNetCore/) ¬∑ [PayVouch.Webhooks](https://www.nuget.org/packages/PayVouch.Webhooks/) ¬∑ [PayVouch.Conformance](https://www.nuget.org/packages/PayVouch.Conformance/) ¬∑ [PayVouch.Testing](https://www.nuget.org/packages/PayVouch.Testing/)
+**C# packages on NuGet** (latest): [PayVouch.Core](https://www.nuget.org/packages/PayVouch.Core/) ∑ [PayVouch.Providers](https://www.nuget.org/packages/PayVouch.Providers/) ∑ [PayVouch.Providers.Paystack](https://www.nuget.org/packages/PayVouch.Providers.Paystack/) ∑ [PayVouch.Providers.Privy](https://www.nuget.org/packages/PayVouch.Providers.Privy/) ∑ [PayVouch.Storage.PostgreSql](https://www.nuget.org/packages/PayVouch.Storage.PostgreSql/) ∑ [PayVouch.AspNetCore](https://www.nuget.org/packages/PayVouch.AspNetCore/) ∑ [PayVouch.Webhooks](https://www.nuget.org/packages/PayVouch.Webhooks/) ∑ [PayVouch.Conformance](https://www.nuget.org/packages/PayVouch.Conformance/) ∑ [PayVouch.Testing](https://www.nuget.org/packages/PayVouch.Testing/)
+
+**Java packages on Maven Central**: [payvouch-core](https://central.sonatype.com/artifact/io.github.sancy1/payvouch-core) ∑ [payvouch-providers](https://central.sonatype.com/artifact/io.github.sancy1/payvouch-providers) ∑ [payvouch-provider-paystack](https://central.sonatype.com/artifact/io.github.sancy1/payvouch-provider-paystack) ∑ [payvouch-provider-privy](https://central.sonatype.com/artifact/io.github.sancy1/payvouch-provider-privy) ∑ [payvouch-storage-postgres](https://central.sonatype.com/artifact/io.github.sancy1/payvouch-storage-postgres) ∑ [payvouch-spring-boot-starter](https://central.sonatype.com/artifact/io.github.sancy1/payvouch-spring-boot-starter) ∑ [payvouch-webhooks](https://central.sonatype.com/artifact/io.github.sancy1/payvouch-webhooks) ∑ [payvouch-testing](https://central.sonatype.com/artifact/io.github.sancy1/payvouch-testing)
 
 The order is a recommendation. Whichever language goes first becomes the reference and completes the shared specification. **C# is the reference implementation.**
 
@@ -190,6 +192,8 @@ make db-down    # stop it
 
 **C# today:** 445 tests pass. `dotnet run --project languages/dotnet/samples/SampleShop` runs the fake-provider demo with no credentials. Real Paystack sandbox needs `PAYSTACK_SECRET_KEY` / `PAYSTACK_PUBLIC_KEY` in `.env` (see `.env.example`).
 
+**Java today:** 444 tests pass. `java -cp "languages/java/examples/sample-shop/target/classes;<module jars>" dev.payvouch.sample.SampleShop` runs the same fake-provider demo. Same `PAYSTACK_*` env vars for the sandbox.
+
 ## Conformance
 
 "Same behaviour in five languages" has to be proven, not promised.
@@ -203,7 +207,7 @@ make db-down    # stop it
 | C-007 | A forged webhook changes nothing |
 | C-011 | Concurrent refunds never exceed the captured amount |
 
-**Adapter conformance ‚Äî available now.** The `PayVouch.Conformance` NuGet package lets anyone building an adapter run the same safety-contract checks against it, without knowing PayVouch internals: provider identity, declared capabilities, fail-fast unsupported operations, typed initiate results, status vocabulary and rejection of forged webhooks. A reference third-party adapter lives in `languages/dotnet/samples/ThirdPartyAdapterExample`.
+**Adapter conformance ó available now.** The `PayVouch.Conformance` NuGet package (C#) and `dev.payvouch.providers.conformance` Maven package (Java) let anyone building an adapter run the same safety-contract checks against it, without knowing PayVouch internals: provider identity, declared capabilities, fail-fast unsupported operations, typed initiate results, status vocabulary and rejection of forged webhooks. Reference third-party adapters live in `languages/dotnet/samples/ThirdPartyAdapterExample` and `languages/java/examples/third-party-adapter-example`.
 
 ```csharp
 var report = await ProviderConformanceSuite.RunAsync(
@@ -216,12 +220,12 @@ Assert.True(report.Passed, report.ToString());
 
 ```text
 payvouch/
-‚îú‚îÄ‚îÄ specification/   Language-neutral behaviour: the source of truth
-‚îú‚îÄ‚îÄ conformance/     Scenarios, test vectors, provider profiles
-‚îú‚îÄ‚îÄ database/        Shared schema design and migrations
-‚îú‚îÄ‚îÄ languages/       dotnet ¬∑ java ¬∑ python ¬∑ typescript ¬∑ go
-‚îú‚îÄ‚îÄ docs/            Plan, sprint prompts, architecture, security, evidence
-‚îî‚îÄ‚îÄ .github/         CI per language + publish-nuget.yml (OIDC, no API key)
++-- specification/   Language-neutral behaviour: the source of truth
++-- conformance/     Scenarios, test vectors, provider profiles
++-- database/        Shared schema design and migrations
++-- languages/       dotnet ∑ java ∑ python ∑ typescript ∑ go
++-- docs/            Plan, sprint prompts, architecture, security, evidence
++-- .github/         CI per language + publish-nuget.yml (OIDC, no API key)
 ```
 
 Full annotated tree: [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md).
@@ -230,12 +234,12 @@ Full annotated tree: [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md).
 
 | Release | Phase | Scope and limits |
 |:---:|:---:|---|
-| **0.1.x** preview | Phase 1 | ‚úÖ C# core + Paystack/Privy sandbox adapters. Single tenant, no live-money validation, not independently reviewed |
-| **0.2‚Äì0.4** | Phases 2‚Äì4 | ‚úÖ Implemented and gated in code: ledger, permit-gated retries, refunds, multi-tenant, routing, risk, cases, evidence. Self-reviewed gates only |
-| **0.5** | Phase 6 | ‚úÖ Extensions shipped behind their own gates: mobile/terminal, on-chain, stablecoin, custody |
-| **1.0** | Phase 5 | ‚è≥ Pending: independent security review, penetration test, live-money validation, signed packages. **Not released** |
+| **0.1.x** preview | Phase 1 | ? C# core + Paystack/Privy sandbox adapters. Single tenant, no live-money validation, not independently reviewed |
+| **0.2ñ0.4** | Phases 2ñ4 | ? Implemented and gated in code: ledger, permit-gated retries, refunds, multi-tenant, routing, risk, cases, evidence. Self-reviewed gates only |
+| **0.5** | Phase 6 | ? Extensions shipped behind their own gates: mobile/terminal, on-chain, stablecoin, custody |
+| **1.0** | Phase 5 | ? Pending: independent security review, penetration test, live-money validation, signed packages. **Not released** |
 
-Phase 0 (specification and proof) is complete. The [master plan](docs/delivery/PayVouch_Master_Implementation_Plan.docx) covers 62 features in 85 sprints ‚Äî all sprint prompts P1‚ÄìP6 have gate evidence in `docs/delivery/`.
+Phase 0 (specification and proof) is complete. The [master plan](docs/delivery/PayVouch_Master_Implementation_Plan.docx) covers 62 features in 85 sprints ó all sprint prompts P1ñP6 have gate evidence in `docs/delivery/`.
 
 ## Engineering rules
 

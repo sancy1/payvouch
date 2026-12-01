@@ -1,0 +1,9 @@
+from,event,to,note
+NONE,dispute_opened,OPEN,payer or scheme opened a dispute
+OPEN,dispute_contested,CONTESTED,evidence submitted by the merchant
+OPEN,dispute_won,WON,dispute resolved in merchant's favour
+OPEN,dispute_lost,LOST,dispute resolved against the merchant
+OPEN,dispute_expired,EXPIRED,deadline passed without resolution
+CONTESTED,dispute_won,WON,
+CONTESTED,dispute_lost,LOST,
+CONTESTED,dispute_expired,EXPIRED,

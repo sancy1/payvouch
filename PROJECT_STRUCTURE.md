@@ -133,6 +133,8 @@ payvouch/
 │   ├── java/   # Java 21, Maven
 │   │   ├── examples/sample-shop/
 │   │   │   └── README.md
+│   │   ├── examples/third-party-adapter-example/
+│   │   │   └── README.md
 │   │   ├── payvouch-core/   # core
 │   │   │   ├── src/
 │   │   │   │   ├── main/java/dev/payvouch/core/

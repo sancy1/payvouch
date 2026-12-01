@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>io.github.sancy1</groupId>
+    <artifactId>payvouch-parent</artifactId>
+    <version>0.1.0</version>
+    <relativePath>../../pom.xml</relativePath>
+  </parent>
+  <artifactId>sample-shop</artifactId>
+  <dependencies>
+    <dependency><groupId>io.github.sancy1</groupId><artifactId>payvouch-spring-boot-starter</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>io.github.sancy1</groupId><artifactId>payvouch-provider-paystack</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>io.github.sancy1</groupId><artifactId>payvouch-testing</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>io.github.sancy1</groupId><artifactId>payvouch-providers</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId></dependency>
+  </dependencies>
+</project>
