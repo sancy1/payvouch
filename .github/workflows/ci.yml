@@ -29,7 +29,7 @@ jobs:
       PAYVOUCH_TEST_DB: Host=localhost;Port=5432;Username=payvouch;Password=ci-only;Maximum Pool Size=20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
       - name: Build
