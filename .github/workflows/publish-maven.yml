@@ -68,4 +68,4 @@ jobs:
         env:
           CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
           CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
-        run: mvn -B -Prelease deploy
+        run: mvn -B -Prelease deploy -pl '!:sample-shop,!:third-party-adapter-example'

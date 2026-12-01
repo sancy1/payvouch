@@ -5,6 +5,27 @@
   <groupId>io.github.sancy1</groupId>
   <version>0.1.0</version>
   <packaging>pom</packaging>
+  <name>PayVouch</name>
+  <description>PayVouch Java implementation — provider-agnostic payment safety core</description>
+  <url>https://github.com/sancy1/payvouch</url>
+  <licenses>
+    <license>
+      <name>Apache License, Version 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+  <developers>
+    <developer>
+      <name>Sancy1</name>
+      <url>https://github.com/sancy1</url>
+    </developer>
+  </developers>
+  <scm>
+    <connection>scm:git:https://github.com/sancy1/payvouch.git</connection>
+    <developerConnection>scm:git:https://github.com/sancy1/payvouch.git</developerConnection>
+    <url>https://github.com/sancy1/payvouch</url>
+  </scm>
   <modules>
     <module>payvouch-core</module>
     <module>payvouch-providers</module>
