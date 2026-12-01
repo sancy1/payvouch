@@ -16,7 +16,7 @@ jobs:
     steps:
       # Sprint P1.1-S1: pin every action to a full commit SHA and add dependency, secret, static and licence scans.
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: '3.13' }
       - run: make setup
       - run: make test
