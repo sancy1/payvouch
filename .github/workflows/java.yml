@@ -31,7 +31,7 @@ jobs:
         working-directory: languages/java
     steps:
       # Sprint P1.1-S1: pin every action to a full commit SHA and add dependency, secret, static and licence scans.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '21', cache: maven }
       - run: make setup

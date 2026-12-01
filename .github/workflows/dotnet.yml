@@ -31,7 +31,7 @@ jobs:
         working-directory: languages/dotnet
     steps:
       # Sprint P1.1-S1: pin every action to a full commit SHA and add dependency, secret, static and licence scans.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: '10.0.x' }
       - run: make setup
@@ -44,7 +44,7 @@ jobs:
       run:
         working-directory: languages/dotnet
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: '10.0.x' }
       - run: dotnet pack PayVouch.slnx -c Release --nologo
