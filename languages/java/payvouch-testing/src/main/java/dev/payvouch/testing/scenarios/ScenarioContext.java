@@ -10,6 +10,7 @@ public final class ScenarioContext {
     public final FakeClock clock;
     public final FakeWebhookInbox webhooks;
     public String initialState;
+    public String initialOperationState;
     public String expectedQueryOutcome;
 
     public ScenarioContext(FakeProvider provider, FakeClock clock, FakeWebhookInbox webhooks) {

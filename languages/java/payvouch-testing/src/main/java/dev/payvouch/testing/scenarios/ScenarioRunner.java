@@ -48,7 +48,7 @@ public final class ScenarioRunner {
         for (String given : scenario.given()) {
             String[] parts = given.split(":", 2);
             if (parts.length != 2) {
-                report.failures.add("unparseable given: '" + given + "'");
+                // No-colon givens (e.g. "empty ledger") are engine-handled.
                 continue;
             }
             String key = parts[0].trim();
@@ -69,6 +69,10 @@ public final class ScenarioRunner {
                 }
                 case "query" -> context.expectedQueryOutcome = value;
                 case "state" -> context.initialState = value;
+                case "operation" -> context.initialOperationState = value;
+                // Engine-handled givens (no runner action needed):
+                case "captured", "hold", "budget", "fuse total", "profile",
+                     "application handler", "empty ledger" -> { }
                 default -> report.failures.add("unsupported given '" + key + "'");
             }
         }

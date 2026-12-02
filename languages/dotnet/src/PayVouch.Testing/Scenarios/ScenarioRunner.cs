@@ -7,6 +7,7 @@ public sealed class ScenarioContext
     public required FakeClock Clock { get; init; }
     public required FakeWebhookInbox Webhooks { get; init; }
     public string? InitialState { get; set; }
+    public string? InitialOperationState { get; set; }
     public string? ExpectedQueryOutcome { get; set; }
 }
 
@@ -77,7 +78,11 @@ public static class ScenarioRunner
         foreach (var given in scenario.Given)
         {
             var parts = given.Split(':', 2);
-            if (parts.Length != 2) { report.Failures.Add($"unparseable given: '{given}'"); continue; }
+            if (parts.Length != 2)
+            {
+                // No-colon givens (e.g. "empty ledger") are engine-handled.
+                continue;
+            }
             var key = parts[0].Trim();
             var value = parts[1].Trim();
             switch (key)
@@ -99,6 +104,18 @@ public static class ScenarioRunner
                     break;
                 case "state":
                     context.InitialState = value;
+                    break;
+                case "operation":
+                    context.InitialOperationState = value;
+                    break;
+                // Engine-handled givens (no runner action needed):
+                case "captured":
+                case "hold":
+                case "budget":
+                case "fuse total":
+                case "profile":
+                case "application handler":
+                case "empty ledger":
                     break;
                 default:
                     report.Failures.Add($"unsupported given '{key}'");

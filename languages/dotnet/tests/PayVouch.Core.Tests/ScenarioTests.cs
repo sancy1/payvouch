@@ -47,16 +47,27 @@ public class ScenarioTests
     }
 
     [Fact]
-    public async Task Phase1_scenarios_fail_for_the_right_reason()
+    public async Task Phase1_scenarios_pass_with_real_engine()
     {
         var scenarios = ScenarioLoader.LoadDirectory(ScenariosDir());
         var phase1 = scenarios.Where(s => s.Phase == 1 && s.Id is "C-001" or "C-002" or "C-003" or "C-004" or "C-005").ToList();
         Assert.Equal(5, phase1.Count);
         foreach (var scenario in phase1)
         {
-            var report = await ScenarioRunner.RunAsync(scenario, new UnimplementedScenarioEngine());
-            Assert.False(report.Passed, $"{scenario.Id} should fail before the engine exists");
-            Assert.Contains(report.Failures, f => f.Contains("engine not implemented"));
+            var report = await ScenarioRunner.RunAsync(scenario, new ScenarioEngine());
+            Assert.True(report.Passed, $"{scenario.Id} failures: {string.Join("; ", report.Failures)}");
+        }
+    }
+
+    [Fact]
+    public async Task All_scenarios_pass_with_real_engine()
+    {
+        var scenarios = ScenarioLoader.LoadDirectory(ScenariosDir());
+        Assert.Equal(16, scenarios.Count);
+        foreach (var scenario in scenarios)
+        {
+            var report = await ScenarioRunner.RunAsync(scenario, new ScenarioEngine());
+            Assert.True(report.Passed, $"{scenario.Id} failures: {string.Join("; ", report.Failures)}");
         }
     }
 

@@ -14,10 +14,10 @@ import dev.payvouch.testing.scenarios.IScenarioEngine;
 import dev.payvouch.testing.scenarios.Scenario;
 import dev.payvouch.testing.scenarios.ScenarioFormatException;
 import dev.payvouch.testing.scenarios.ScenarioLoader;
+import dev.payvouch.testing.scenarios.ScenarioEngine;
 import dev.payvouch.testing.scenarios.ScenarioRunReport;
 import dev.payvouch.testing.scenarios.ScenarioRunResult;
 import dev.payvouch.testing.scenarios.ScenarioRunner;
-import dev.payvouch.testing.scenarios.UnimplementedScenarioEngine;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -82,17 +82,25 @@ class ScenarioTest {
     }
 
     @Test
-    void phase1ScenariosFailForTheRightReason() {
+    void phase1ScenariosPassWithRealEngine() {
         List<Scenario> scenarios = ScenarioLoader.loadDirectory(scenariosDir());
         List<Scenario> phase1 = scenarios.stream()
                 .filter(s -> s.phase() == 1 && List.of("C-001", "C-002", "C-003", "C-004", "C-005").contains(s.id()))
                 .toList();
         assertEquals(5, phase1.size());
         for (Scenario scenario : phase1) {
-            ScenarioRunReport report = ScenarioRunner.run(scenario, new UnimplementedScenarioEngine()).join();
-            assertFalse(report.passed, scenario.id() + " should fail before the engine exists");
-            assertTrue(report.failures.stream().anyMatch(f -> f.contains("engine not implemented")),
-                    scenario.id() + " failures: " + report.failures);
+            ScenarioRunReport report = ScenarioRunner.run(scenario, new ScenarioEngine()).join();
+            assertTrue(report.passed, scenario.id() + " failures: " + report.failures);
+        }
+    }
+
+    @Test
+    void allScenariosPassWithRealEngine() {
+        List<Scenario> scenarios = ScenarioLoader.loadDirectory(scenariosDir());
+        assertEquals(16, scenarios.size());
+        for (Scenario scenario : scenarios) {
+            ScenarioRunReport report = ScenarioRunner.run(scenario, new ScenarioEngine()).join();
+            assertTrue(report.passed, scenario.id() + " failures: " + report.failures);
         }
     }
 
