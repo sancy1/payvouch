@@ -1,5 +1,6 @@
 from,event,to,note
 CREATED,dispatch,IN_FLIGHT,attempt row committed first
+CREATED,preflight_rejected,REJECTED,refused by a pre-dispatch check; nothing was sent
 IN_FLIGHT,provider_requires_action,ACTION_REQUIRED,redirect or other customer step
 IN_FLIGHT,confirmed_success,SUCCEEDED,
 IN_FLIGHT,confirmed_rejection,REJECTED,

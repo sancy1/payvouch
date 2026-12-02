@@ -38,17 +38,31 @@ public static class EvidenceReceiptService
         return string.Equals(receipt.Signature, expected, StringComparison.Ordinal);
     }
 
-    /// <summary>Canonicalizes records with salt for selective disclosure.</summary>
+    /// <summary>
+    /// Canonicalizes records with salt for selective disclosure. Fields are
+    /// length-prefixed (<c>len:value;</c>) so record content can never forge a
+    /// delimiter collision — the previous pipe-joined form let a record containing
+    /// '|' or ':' impersonate additional records.
+    /// </summary>
     private static string Canonicalize(IReadOnlyList<EvidenceRecord> records, string salt)
     {
-        var sorted = records.OrderBy(r => r.Type).ThenBy(r => r.Id).ToList();
+        var sorted = records.OrderBy(r => r.Type, StringComparer.Ordinal)
+            .ThenBy(r => r.Id, StringComparer.Ordinal).ToList();
         var sb = new StringBuilder();
-        sb.Append(salt);
+        AppendField(sb, salt);
         foreach (var r in sorted)
         {
-            sb.Append('|').Append(r.Type).Append(':').Append(r.Id).Append(':').Append(r.Data);
+            AppendField(sb, r.Type);
+            AppendField(sb, r.Id);
+            AppendField(sb, r.Data);
         }
         return sb.ToString();
+    }
+
+    private static void AppendField(StringBuilder sb, string value)
+    {
+        var bytes = Encoding.UTF8.GetByteCount(value);
+        sb.Append(bytes).Append(':').Append(value).Append(';');
     }
 
     /// <summary>Signs canonical data with HMAC-SHA256.</summary>
