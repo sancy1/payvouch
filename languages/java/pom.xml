@@ -53,7 +53,7 @@
       <plugins>
         <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.14.0</version>
           <configuration><compilerArgs><arg>-Xlint:all</arg><arg>-Werror</arg></compilerArgs></configuration></plugin>
-        <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version></plugin>
+        <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.6.1</version></plugin>
         <plugin><artifactId>maven-javadoc-plugin</artifactId><version>3.11.2</version>
           <configuration><doclint>none</doclint><failOnError>false</failOnError></configuration>
         </plugin>
